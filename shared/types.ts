@@ -221,11 +221,14 @@ export interface PrivatePlayerState {
 export interface FullClientGameState {
   publicState: PublicGameState;
   privateState: PrivatePlayerState;
+  session?: {roomId:string;hostPlayerId:string|null;revision:number;reconnectGraceMs:number};
 }
+
+export interface JoinLobbyResult {ok:boolean;error?:string;playerId?:string;sessionToken?:string;roomId?:string;}
 
 // Socket Events
 export interface ClientToServerEvents {
-  joinLobby: (data: { playerName: string; roomId?: string; gameType?: GameType }) => void;
+  joinLobby: (data: { playerName: string; roomId?: string; gameType?: GameType; sessionToken?:string;createSession?:boolean },ack?:(result:JoinLobbyResult)=>void) => void;
   selectTeam: (data: { team: TeamId; seat: SeatPosition }) => void;
   swapPlayerSeats: (data: { player1Id: string; player2Id: string }) => void;
   updateTeamName: (data: { team: TeamId; name: string }) => void;
@@ -242,6 +245,7 @@ export interface ClientToServerEvents {
   submitBid: (data: { action: 'SELECT_CARD_TRUMP' | 'BWINJI' | 'PASS'; cardId?: string; suit?: Suit; modifier?: 'FACE_UP' | 'FACE_DOWN_PLAY' }) => void;
   selectOpenRungSuit: (data: { suit: Suit | null }) => void;
   declareOpenRung: (data: { suit: Suit; cardId: string; isFaceDown: boolean }) => void;
+  declareOpenTrump: (data: { suit: Suit; modifier?: OpenTrumpModifier }) => void;
   declareBwinjiLead: (data: { cardId: string; isFaceDown: boolean }) => void;
   toggleInspectPartnerCards: () => void;
   respondToFaceDownTrump: (data: { willPlay: boolean }) => void;
