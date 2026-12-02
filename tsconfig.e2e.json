@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["e2e", "playwright.config.ts", "scripts/browser-test-server.ts"]
+}

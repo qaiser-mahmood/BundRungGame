@@ -14,6 +14,8 @@ from pathlib import Path
 import numpy as np
 
 FEATURE_SCHEMA = 'bundrung-v3-player-features/v2'
+CONTEXT_FEATURE_SCHEMA = 'bundrung-v3-player-context-features/v3'
+FEATURE_SIZES = {FEATURE_SCHEMA: 629, CONTEXT_FEATURE_SCHEMA: 689}
 
 def canonical_hash(value):
     # Node JSON hashes are verified by the TS reader; raw byte hashes below bind this fit.
@@ -21,7 +23,7 @@ def canonical_hash(value):
 
 def load_rows(folder, split):
     manifest = json.loads((folder / 'manifest.json').read_text())
-    if manifest['featureSchema'] != FEATURE_SCHEMA:
+    if manifest['featureSchema'] not in FEATURE_SIZES:
         raise ValueError('V3_SCHEMA')
     rows = []
     for shard in manifest['shards']:
@@ -34,7 +36,7 @@ def load_rows(folder, split):
     mask = np.asarray([r['mask'] for r in rows], dtype=np.float32)
     labels = np.asarray([r['label'] for r in rows], dtype=np.int64)
     visits = np.asarray([r['visits'] for r in rows], dtype=np.float32)
-    if x.shape != (len(rows), 629) or mask.shape != (len(rows), 52) or not np.isfinite(x).all() or (np.abs(x) > 2).any() or not np.isin(mask, [0, 1]).all() or (mask.sum(1) == 0).any() or (labels < 0).any() or (labels >= 52).any() or not (mask[np.arange(len(rows)), labels] == 1).all():
+    if x.shape != (len(rows), FEATURE_SIZES[manifest['featureSchema']]) or mask.shape != (len(rows), 52) or not np.isfinite(x).all() or (np.abs(x) > 2).any() or not np.isin(mask, [0, 1]).all() or (mask.sum(1) == 0).any() or (labels < 0).any() or (labels >= 52).any() or not (mask[np.arange(len(rows)), labels] == 1).all():
         raise ValueError('V3_INPUT')
     if visits.shape != mask.shape or (visits < 0).any() or not np.isfinite(visits).all() or (visits[mask == 0] != 0).any():
         raise ValueError('V3_VISITS')
@@ -97,7 +99,10 @@ def train(args):
     if {r['deal'] for r in train_rows} & {r['deal'] for r in validation_rows}:
         raise ValueError('V3_SPLIT_LEAKAGE')
     rng = np.random.default_rng(args.seed)
-    sizes = [629, 256, 128, 52] if args.architecture == 'mlp' else [629, 52]
+    inputs = FEATURE_SIZES[manifest['featureSchema']]
+    if inputs != 629 and args.architecture != 'mlp':
+        raise ValueError('V3_CONTEXT_REQUIRES_VERSIONED_MLP')
+    sizes = [inputs, 256, 128, 52] if args.architecture == 'mlp' else [inputs, 52]
     params = init(sizes, rng)
     if args.architecture == 'linear':
         params = [np.zeros_like(p) for p in params]
@@ -141,10 +146,10 @@ def train(args):
         if stale >= args.patience:
             break
     duration = time.perf_counter()-started
-    provenance = dict(datasetHash=manifest['datasetHash'], generator=manifest['generator'], generatorHash=manifest['generatorHash'], teacher=manifest['teacher'], sourceCommit=manifest['sourceCommit'], trainingSourceSHA256=canonical_hash(Path(__file__).read_text().replace('\r\n','\n').encode()), splitDeals={s:[q['deal'] for q in manifest['shards'] if q['split']==s] for s in ['train','validation','holdout']}, manifestSHA256=canonical_hash((folder/'manifest.json').read_bytes()), kind='synthetic-engine-supervision', expertRecordsUsed=0)
-    common = dict(featureSchema=FEATURE_SCHEMA, inputs=629, outputs=52, config=vars(args), provenance=provenance)
+    provenance = dict(datasetHash=manifest['datasetHash'], generator=manifest['generator'], generatorHash=manifest['generatorHash'], teacher=manifest['teacher'], sourceCommit=manifest['sourceCommit'], dataRunId=manifest.get('runId'), dataConfig=manifest.get('config'), trainingSourceSHA256=canonical_hash(Path(__file__).read_text().replace('\r\n','\n').encode()), splitDeals={s:[q['deal'] for q in manifest['shards'] if q['split']==s] for s in ['train','validation','holdout']}, manifestSHA256=canonical_hash((folder/'manifest.json').read_bytes()), kind='synthetic-engine-supervision', expertRecordsUsed=0)
+    common = dict(featureSchema=manifest['featureSchema'], inputs=inputs, outputs=52, config=vars(args), provenance=provenance)
     if args.architecture == 'mlp':
-        checkpoint = dict(**common, schema='bundrung-v3-mlp/v1', activation='relu', bestEpoch=best_epoch, layers=[dict(inputs=sizes[i], outputs=sizes[i+1], weights=best_params[2*i].ravel().tolist(), bias=best_params[2*i+1].tolist()) for i in range(len(sizes)-1)])
+        checkpoint = dict(**common, schema='bundrung-v3-mlp/v1' if inputs == 629 else 'bundrung-v3-mlp/v2', activation='relu', bestEpoch=best_epoch, layers=[dict(inputs=sizes[i], outputs=sizes[i+1], weights=best_params[2*i].ravel().tolist(), bias=best_params[2*i+1].tolist()) for i in range(len(sizes)-1)])
     else:
         checkpoint = dict(**common, schema='bundrung-v3-teacher-policy/v1', epochs=best_epoch, weights=best_params[0].ravel().tolist(), bias=best_params[1].tolist())
     checkpoint_path = out/'checkpoint.json'

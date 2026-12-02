@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { motion } from 'framer-motion';
 import { Card, Player, Suit, TrumpMode } from '../../shared/types';
 import { PlayingCard, SuitIcon, suitColors } from './PlayingCard';
@@ -30,6 +31,9 @@ export const BiddingModal: React.FC<BiddingModalProps> = ({
   onSubmitBid,
   statusMessage,
 }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialogRef, true);
+
   const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
   const [selectedBwinjiSuit, setSelectedBwinjiSuit] = useState<Suit | null>(null);
 
@@ -74,7 +78,7 @@ export const BiddingModal: React.FC<BiddingModalProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-black/35 pointer-events-auto overflow-y-auto">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Choose trump or pass" tabIndex={-1} className="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-black/35 pointer-events-auto overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -181,6 +185,7 @@ export const BiddingModal: React.FC<BiddingModalProps> = ({
                     size="sm"
                     isSelected={isSelected}
                     onClick={() => handleSelectCard(card)}
+                    disabled={!isMyTurn || isRungAlreadyChosen}
                   />
                 </div>
               );

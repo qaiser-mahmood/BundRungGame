@@ -1,0 +1,986 @@
+{
+  "schema": "bundrung-v3-context-ablation-smoke/v1",
+  "seed": 24014000,
+  "teacher": "weak8",
+  "dealsPerSplit": 3,
+  "epochs": 3,
+  "matchedDealsLabelsMasksAnd629Prefix": true,
+  "models": {
+    "629": {
+      "architecture": [
+        629,
+        256,
+        128,
+        52
+      ],
+      "parameters": 200884,
+      "dataset": "server/ai/models/experiments/v3/audit-ablation629-stable-v2",
+      "runId": "8445cbee4085d0a8196eb4a047a1b00ec09bd19eda88b24a29d62e3cefd29ec9",
+      "datasetHash": "b3621ea3948622b0808f8420b7d308b0535e3e47d6c149c0362fafa8a00fad07",
+      "source": {
+        "commit": "f150f2cd9135c7031f65c8f350a032bdbaf73ccf",
+        "sourceTreeHash": "0794bc8ee9cf0feb4bbe222fa537c2789dcbb34eeb3ff560455ecfbbae8034e5",
+        "dirtySourceHash": "5f1ec19c415ccb21a70d82937f4c066dd2c3723ed82f3ea965cec783dbbc8f38",
+        "runtime": {
+          "node": "v26.13.0",
+          "platform": "win32",
+          "architecture": "x64",
+          "tsx": "4.23.12",
+          "packageLockHash": "dcaa0dffce4d45bbe54f11cde142b8b9cd7f1b015f463193568572ef4447acee"
+        },
+        "files": [
+          {
+            "path": "scripts/ai-benchmark.ts",
+            "hash": "89cdb12fa17944597295615326fa921c07d570f221f782495e01a9c69e89ffb8"
+          },
+          {
+            "path": "scripts/v3-partnership-common.ts",
+            "hash": "958d8da34442df14dbe97db6c9cbbd8a1049f7b0f1edd494b8c45c2768a015e8"
+          },
+          {
+            "path": "scripts/v3-partnership-data.ts",
+            "hash": "9549b21cb3c01884efd2c39fa15bda0c1b6281b211d996ed201469f85599670d"
+          },
+          {
+            "path": "server/ai/BotPlayer.ts",
+            "hash": "ac9a6d0a0f6957600e2b9c1aca3e3fdc6619a9c51e40cb6270084d58d2945843"
+          },
+          {
+            "path": "server/ai/DecisionPolicy.ts",
+            "hash": "2fc66a62fa0f5756960893b3f4d7047ff2459514a0c1ceab2eb0f9a03acafd12"
+          },
+          {
+            "path": "server/ai/neural/FeatureSchema.ts",
+            "hash": "ba8419ba01429383ae8a01b8f7b50c6326095768ea5ae76bb665280433eb50ba"
+          },
+          {
+            "path": "server/ai/neural/LiveLearningEngine.ts",
+            "hash": "011a73d9701a226eef177aa264f5a7282dac4ef1c62ad69087d08e832743ab6a"
+          },
+          {
+            "path": "server/ai/neural/ModelManager.ts",
+            "hash": "854958561ccf3d21485f9a99c88ddee6f7e767de5201631556287f6f0cee038c"
+          },
+          {
+            "path": "server/ai/neural/NeuralNetwork.ts",
+            "hash": "5e3f1ed79c9690356e244035e53518aeb1e0036755e1655475ad401a520e61de"
+          },
+          {
+            "path": "server/ai/neural/ReinforcementLearner.ts",
+            "hash": "5ac2df0ca32b434537c42816834513edd52846382377c98cb20c5c2f245d904b"
+          },
+          {
+            "path": "server/ai/neural/ReplayBuffer.ts",
+            "hash": "935e468e40e01c2558d45642ad8b5c6473559180586b1b7771059b485d1e9aeb"
+          },
+          {
+            "path": "server/ai/neural/StateVectorizer.ts",
+            "hash": "8f16ce1584560a6bf44ad9897839c1a0e832e5c4a65319e140f87d96c2a8ee4b"
+          },
+          {
+            "path": "server/ai/planning/AdvancedSearch.ts",
+            "hash": "5aa988ee1773bda89d8014b90b71d6f6aa8c64700de17bbd8813d468f6162e5f"
+          },
+          {
+            "path": "server/ai/planning/CardTracker.ts",
+            "hash": "0e4fb031eadf9b4e97f4bf87fe8f196cedfff223e83e8bf11cd35e70764c9735"
+          },
+          {
+            "path": "server/ai/planning/DynamicSuitEvaluator.ts",
+            "hash": "c1b5271eca9f920a594314696d066a3b8b33178e15b55a3b8b51f99808f8fb20"
+          },
+          {
+            "path": "server/ai/planning/ExactEndgame.ts",
+            "hash": "14e911c63bbec0e7511be897fd287b7996df0d064292ec00cd57eeccc14d87ff"
+          },
+          {
+            "path": "server/ai/planning/LegacyMonteCarloPlanner.ts",
+            "hash": "170c09148e004fe134ff00bf45b1162fc0b5206b999fc0d55c33fe8107f4431c"
+          },
+          {
+            "path": "server/ai/planning/MonteCarloPlanner.ts",
+            "hash": "e8bfe9a51a986bd1e994e8c5e060bf97531ac8727b8a4153b9be1b93e80a4c38"
+          },
+          {
+            "path": "server/ai/planning/OpponentBeliefs.ts",
+            "hash": "962f5a59c9ff52387d6c74ff3ef0c6382cf060a03ceac4cc60297a7fc1b98e06"
+          },
+          {
+            "path": "server/ai/planning/PartnershipStrategy.ts",
+            "hash": "3cd30651d33899fd2f0a4cb8f20e860530d9d5826b18ee4d0bd19ffd07d7f269"
+          },
+          {
+            "path": "server/ai/planning/WorldSampler.ts",
+            "hash": "882a6871e1bb6436e54de296b5e9b0a827d6372dbd7bdfc3edc79fe2a333ad5f"
+          },
+          {
+            "path": "server/ai/v2/beliefs/BeliefState.ts",
+            "hash": "4e06616b36f0b8afc11a8c12e5301c3e2374546a689a527671df6cb3aa4d918b"
+          },
+          {
+            "path": "server/ai/v2/beliefs/OpponentLikelihood.ts",
+            "hash": "9b5a5d92561ca44a3c9ec23edaa0c07eefc89f7aa0bfda76eabe149e1b403207"
+          },
+          {
+            "path": "server/ai/v2/beliefs/ParticleSampler.ts",
+            "hash": "282595604a25d279dc28c94ae2b5fa403f51efa2c6b03d8d68d8e84e91c8a7b9"
+          },
+          {
+            "path": "server/ai/v2/search/ISMCTS.ts",
+            "hash": "ae99de8d248671da4878c7a0af19c61a6d98d16a606f6bbf1f6de1768e78db41"
+          },
+          {
+            "path": "server/ai/v2/simulation/adapters.ts",
+            "hash": "64caff27cade0f30c02d29c5c86f41ed5dfb75ce3aebabcc61c93ca0eaf83945"
+          },
+          {
+            "path": "server/ai/v2/simulation/CompactState.ts",
+            "hash": "8b09ea438f4d03f516a7e63424b4584d14c376852ec4b01124a53e16e0f1ed14"
+          },
+          {
+            "path": "server/ai/v2/simulation/FastSimulator.ts",
+            "hash": "b470807cdc038aa470a0d1066a707f76d8f06a2aa311f3181d936822074f25c9"
+          },
+          {
+            "path": "server/ai/v2/simulation/observation.ts",
+            "hash": "b399f03f1155909be66754295fc7f5ac21032bbe7aaab27b1b68a87e6bff8b05"
+          },
+          {
+            "path": "server/ai/v2/strategy/controlRollout.ts",
+            "hash": "697831b462e87d2d3d6aaadcb7e11b8a29658e27d9690f77d1ae58c2b5ee3e05"
+          },
+          {
+            "path": "server/ai/v2/strategy/DecisionController.ts",
+            "hash": "3741c07fc7c9c71d644a9101236e94e60a6215bbdebf3cb579315d40812101ab"
+          },
+          {
+            "path": "server/ai/v2/strategy/rollout.ts",
+            "hash": "acc8ae17c3eb6d5b80487951d74429c67db9a22a26b58b9dd177b71684147420"
+          },
+          {
+            "path": "server/ai/v3/data/Corpus.ts",
+            "hash": "e3b7920b269044359161fe0235459c61beffebdef3d5ace7b984df6c6417ee96"
+          },
+          {
+            "path": "server/ai/v3/data/Integrity.ts",
+            "hash": "9e7376794e58d3934d7572eb288083aeb3d527ba5becfc5bc49c9fbcf8cfb904"
+          },
+          {
+            "path": "server/ai/v3/data/Observation.ts",
+            "hash": "21d00759f2f029568fdd3b02470830fd71338750a41ff763cb8f53b2584b0e87"
+          },
+          {
+            "path": "server/ai/v3/data/ObservationContext.ts",
+            "hash": "f01bcd0e9845a5102879f15b21fe422b59e6616a06899addc414438024fabfb5"
+          },
+          {
+            "path": "server/engine/BaseRungEngine.ts",
+            "hash": "574a892da5b872323cab9fcc8c831ea16b25e216ccf98d3164c2fcca0e5813f0"
+          },
+          {
+            "path": "server/engine/BundRungEngine.ts",
+            "hash": "6ea131c254c8d5f8e386333167292936988819c7905e733ae6e240d31e830aa6"
+          },
+          {
+            "path": "server/engine/Deck.ts",
+            "hash": "b4a1a08be27072b53d79b889b82d0c3b4eadfadde21ea0f0363e6330e4a5dddd"
+          },
+          {
+            "path": "server/engine/ScoringEngine.ts",
+            "hash": "5c5072dfe942d82f9a36c23852e76e4378c47987529f51347004747fdc55a902"
+          },
+          {
+            "path": "server/engine/SimulationWorld.ts",
+            "hash": "73417613009af8efa3834c467abe517becc7496609cbf8bbca3e9bbae501a75b"
+          },
+          {
+            "path": "server/engine/Snapshot.ts",
+            "hash": "f94a89833a2b14827044887899c1934b62c889b502279d48d2875cfe5185182e"
+          },
+          {
+            "path": "server/engine/TossEngine.ts",
+            "hash": "e47b90b556897d784f897242df4a0ed97ac1f0e20b262d39d6dbf6da82acb679"
+          },
+          {
+            "path": "shared/types.ts",
+            "hash": "40795d961dcdfc810575725fb7ae16f361b721796f8ac0d128b1296b732d6e23"
+          },
+          {
+            "path": "shared/visibility.ts",
+            "hash": "391c8d46982ec516aa9aececea36c43844984660d6771930d417c9f403de0e9e"
+          }
+        ]
+      },
+      "splitCounts": {
+        "train": {
+          "deals": 3,
+          "samples": 115
+        },
+        "validation": {
+          "deals": 3,
+          "samples": 151
+        },
+        "holdout": {
+          "deals": 3,
+          "samples": 95
+        }
+      },
+      "generationMs": 8417.766500000002,
+      "epochsRun": 3,
+      "bestEpoch": 1,
+      "trainingSeconds": 0.5208937000006699,
+      "training": {
+        "samples": 115,
+        "loss": 1.0212390402088996,
+        "agreement": 0.6260869565217392,
+        "multiSamples": 93,
+        "multiAgreement": 0.5376344086021505
+      },
+      "validation": {
+        "samples": 151,
+        "loss": 1.1217061225941638,
+        "agreement": 0.4503311258278146,
+        "multiSamples": 121,
+        "multiAgreement": 0.3140495867768595
+      },
+      "holdout": {
+        "all": {
+          "samples": 95,
+          "deals": 3,
+          "agreement": 0.4,
+          "loss": 1.2113462249802318,
+          "legalCompliance": 1,
+          "partnerOpportunities": 18,
+          "modelOvertakes": 8,
+          "teacherOvertakes": 8,
+          "knownTrumpDecisions": 84,
+          "modelTrumpUses": 30,
+          "teacherTrumpUses": 24
+        },
+        "multi": {
+          "samples": 77,
+          "deals": 3,
+          "agreement": 0.2597402597402597,
+          "loss": 1.4945180697808054,
+          "legalCompliance": 1,
+          "partnerOpportunities": 14,
+          "modelOvertakes": 7,
+          "teacherOvertakes": 7,
+          "knownTrumpDecisions": 68,
+          "modelTrumpUses": 24,
+          "teacherTrumpUses": 18
+        },
+        "caller": {
+          "samples": 23,
+          "deals": 3,
+          "agreement": 0.2608695652173913,
+          "loss": 1.3153130755585303,
+          "legalCompliance": 1,
+          "partnerOpportunities": 7,
+          "modelOvertakes": 3,
+          "teacherOvertakes": 2,
+          "knownTrumpDecisions": 23,
+          "modelTrumpUses": 8,
+          "teacherTrumpUses": 7
+        },
+        "noncaller": {
+          "samples": 72,
+          "deals": 3,
+          "agreement": 0.4444444444444444,
+          "loss": 1.178134592156609,
+          "legalCompliance": 1,
+          "partnerOpportunities": 11,
+          "modelOvertakes": 5,
+          "teacherOvertakes": 6,
+          "knownTrumpDecisions": 61,
+          "modelTrumpUses": 22,
+          "teacherTrumpUses": 17
+        },
+        "hidden": {
+          "samples": 14,
+          "deals": 1,
+          "agreement": 0.35714285714285715,
+          "loss": 1.376464159475838,
+          "legalCompliance": 1,
+          "partnerOpportunities": 3,
+          "modelOvertakes": 1,
+          "teacherOvertakes": 2,
+          "knownTrumpDecisions": 3,
+          "modelTrumpUses": 0,
+          "teacherTrumpUses": 0
+        },
+        "revealed": {
+          "samples": 81,
+          "deals": 3,
+          "agreement": 0.4074074074074074,
+          "loss": 1.1828073227217317,
+          "legalCompliance": 1,
+          "partnerOpportunities": 15,
+          "modelOvertakes": 7,
+          "teacherOvertakes": 6,
+          "knownTrumpDecisions": 81,
+          "modelTrumpUses": 30,
+          "teacherTrumpUses": 24
+        },
+        "partnerWinning": {
+          "samples": 18,
+          "deals": 3,
+          "agreement": 0.4444444444444444,
+          "loss": 0.9325201656222549,
+          "legalCompliance": 1,
+          "partnerOpportunities": 18,
+          "modelOvertakes": 8,
+          "teacherOvertakes": 8,
+          "knownTrumpDecisions": 16,
+          "modelTrumpUses": 6,
+          "teacherTrumpUses": 5
+        },
+        "partnerWinningMulti": {
+          "samples": 14,
+          "deals": 3,
+          "agreement": 0.2857142857142857,
+          "loss": 1.198954498657185,
+          "legalCompliance": 1,
+          "partnerOpportunities": 14,
+          "modelOvertakes": 7,
+          "teacherOvertakes": 7,
+          "knownTrumpDecisions": 12,
+          "modelTrumpUses": 5,
+          "teacherTrumpUses": 4
+        },
+        "early": {
+          "samples": 47,
+          "deals": 3,
+          "agreement": 0.3191489361702128,
+          "loss": 1.374727223711403,
+          "legalCompliance": 1,
+          "partnerOpportunities": 8,
+          "modelOvertakes": 3,
+          "teacherOvertakes": 3,
+          "knownTrumpDecisions": 36,
+          "modelTrumpUses": 12,
+          "teacherTrumpUses": 13
+        },
+        "middle": {
+          "samples": 32,
+          "deals": 3,
+          "agreement": 0.40625,
+          "loss": 1.2574320020669008,
+          "legalCompliance": 1,
+          "partnerOpportunities": 6,
+          "modelOvertakes": 2,
+          "teacherOvertakes": 2,
+          "knownTrumpDecisions": 32,
+          "modelTrumpUses": 8,
+          "teacherTrumpUses": 4
+        },
+        "late": {
+          "samples": 16,
+          "deals": 1,
+          "agreement": 0.625,
+          "loss": 0.6392429870340776,
+          "legalCompliance": 1,
+          "partnerOpportunities": 4,
+          "modelOvertakes": 3,
+          "teacherOvertakes": 3,
+          "knownTrumpDecisions": 16,
+          "modelTrumpUses": 10,
+          "teacherTrumpUses": 7
+        },
+        "CLOSE_TRUMP": {
+          "samples": 20,
+          "deals": 1,
+          "agreement": 0.35,
+          "loss": 1.4325244881330226,
+          "legalCompliance": 1,
+          "partnerOpportunities": 4,
+          "modelOvertakes": 1,
+          "teacherOvertakes": 2,
+          "knownTrumpDecisions": 9,
+          "modelTrumpUses": 1,
+          "teacherTrumpUses": 1
+        },
+        "OPEN_TRUMP": {
+          "samples": 51,
+          "deals": 1,
+          "agreement": 0.4117647058823529,
+          "loss": 1.093647653279508,
+          "legalCompliance": 1,
+          "partnerOpportunities": 10,
+          "modelOvertakes": 5,
+          "teacherOvertakes": 5,
+          "knownTrumpDecisions": 51,
+          "modelTrumpUses": 20,
+          "teacherTrumpUses": 12
+        },
+        "BWINJI": {
+          "samples": 24,
+          "deals": 1,
+          "agreement": 0.4166666666666667,
+          "loss": 1.2771404705502774,
+          "legalCompliance": 1,
+          "partnerOpportunities": 4,
+          "modelOvertakes": 2,
+          "teacherOvertakes": 1,
+          "knownTrumpDecisions": 24,
+          "modelTrumpUses": 9,
+          "teacherTrumpUses": 11
+        },
+        "position0": {
+          "samples": 23,
+          "deals": 3,
+          "agreement": 0.13043478260869565,
+          "loss": 2.0903129689432163,
+          "legalCompliance": 1,
+          "partnerOpportunities": 0,
+          "modelOvertakes": 0,
+          "teacherOvertakes": 0,
+          "knownTrumpDecisions": 20,
+          "modelTrumpUses": 9,
+          "teacherTrumpUses": 5
+        },
+        "position1": {
+          "samples": 24,
+          "deals": 3,
+          "agreement": 0.5833333333333334,
+          "loss": 0.8556638314545323,
+          "legalCompliance": 1,
+          "partnerOpportunities": 0,
+          "modelOvertakes": 0,
+          "teacherOvertakes": 0,
+          "knownTrumpDecisions": 20,
+          "modelTrumpUses": 7,
+          "teacherTrumpUses": 7
+        },
+        "position2": {
+          "samples": 24,
+          "deals": 3,
+          "agreement": 0.375,
+          "loss": 0.945150459404326,
+          "legalCompliance": 1,
+          "partnerOpportunities": 12,
+          "modelOvertakes": 5,
+          "teacherOvertakes": 6,
+          "knownTrumpDecisions": 23,
+          "modelTrumpUses": 8,
+          "teacherTrumpUses": 8
+        },
+        "position3": {
+          "samples": 24,
+          "deals": 3,
+          "agreement": 0.5,
+          "loss": 0.9908812544506436,
+          "legalCompliance": 1,
+          "partnerOpportunities": 6,
+          "modelOvertakes": 3,
+          "teacherOvertakes": 2,
+          "knownTrumpDecisions": 21,
+          "modelTrumpUses": 6,
+          "teacherTrumpUses": 4
+        }
+      },
+      "runtime": {
+        "python": "3.12.14",
+        "numpy": "2.2.3",
+        "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+        "threads": "2"
+      },
+      "checkpoint": "server/ai/models/experiments/v3/audit-ablation629-stable-fit-v2/checkpoint.json",
+      "checkpointSHA256": "3c12dad1476961144492eefd89938c4de8177f61e8066e56ca6854335492d087",
+      "checkpointBytes": 4202920,
+      "exportParity": true,
+      "trainingSourceSHA256": "4f8e9c8d39f26f738b2ba39445c82cbbfeb3c1e91ee9c9e9b85861b31195906b"
+    },
+    "689": {
+      "architecture": [
+        689,
+        256,
+        128,
+        52
+      ],
+      "parameters": 216244,
+      "dataset": "server/ai/models/experiments/v3/audit-ablation689-stable-v2",
+      "runId": "17f08ca96e0c4f7e8dac742e4b9970808b0567e11499fa622d93413952d9728f",
+      "datasetHash": "f961a993588ebdd33eda028d06ae610a17c7ab8622802253f1dd88a132b43d03",
+      "source": {
+        "commit": "f150f2cd9135c7031f65c8f350a032bdbaf73ccf",
+        "sourceTreeHash": "0794bc8ee9cf0feb4bbe222fa537c2789dcbb34eeb3ff560455ecfbbae8034e5",
+        "dirtySourceHash": "5f1ec19c415ccb21a70d82937f4c066dd2c3723ed82f3ea965cec783dbbc8f38",
+        "runtime": {
+          "node": "v26.13.0",
+          "platform": "win32",
+          "architecture": "x64",
+          "tsx": "4.23.12",
+          "packageLockHash": "dcaa0dffce4d45bbe54f11cde142b8b9cd7f1b015f463193568572ef4447acee"
+        },
+        "files": [
+          {
+            "path": "scripts/ai-benchmark.ts",
+            "hash": "89cdb12fa17944597295615326fa921c07d570f221f782495e01a9c69e89ffb8"
+          },
+          {
+            "path": "scripts/v3-partnership-common.ts",
+            "hash": "958d8da34442df14dbe97db6c9cbbd8a1049f7b0f1edd494b8c45c2768a015e8"
+          },
+          {
+            "path": "scripts/v3-partnership-data.ts",
+            "hash": "9549b21cb3c01884efd2c39fa15bda0c1b6281b211d996ed201469f85599670d"
+          },
+          {
+            "path": "server/ai/BotPlayer.ts",
+            "hash": "ac9a6d0a0f6957600e2b9c1aca3e3fdc6619a9c51e40cb6270084d58d2945843"
+          },
+          {
+            "path": "server/ai/DecisionPolicy.ts",
+            "hash": "2fc66a62fa0f5756960893b3f4d7047ff2459514a0c1ceab2eb0f9a03acafd12"
+          },
+          {
+            "path": "server/ai/neural/FeatureSchema.ts",
+            "hash": "ba8419ba01429383ae8a01b8f7b50c6326095768ea5ae76bb665280433eb50ba"
+          },
+          {
+            "path": "server/ai/neural/LiveLearningEngine.ts",
+            "hash": "011a73d9701a226eef177aa264f5a7282dac4ef1c62ad69087d08e832743ab6a"
+          },
+          {
+            "path": "server/ai/neural/ModelManager.ts",
+            "hash": "854958561ccf3d21485f9a99c88ddee6f7e767de5201631556287f6f0cee038c"
+          },
+          {
+            "path": "server/ai/neural/NeuralNetwork.ts",
+            "hash": "5e3f1ed79c9690356e244035e53518aeb1e0036755e1655475ad401a520e61de"
+          },
+          {
+            "path": "server/ai/neural/ReinforcementLearner.ts",
+            "hash": "5ac2df0ca32b434537c42816834513edd52846382377c98cb20c5c2f245d904b"
+          },
+          {
+            "path": "server/ai/neural/ReplayBuffer.ts",
+            "hash": "935e468e40e01c2558d45642ad8b5c6473559180586b1b7771059b485d1e9aeb"
+          },
+          {
+            "path": "server/ai/neural/StateVectorizer.ts",
+            "hash": "8f16ce1584560a6bf44ad9897839c1a0e832e5c4a65319e140f87d96c2a8ee4b"
+          },
+          {
+            "path": "server/ai/planning/AdvancedSearch.ts",
+            "hash": "5aa988ee1773bda89d8014b90b71d6f6aa8c64700de17bbd8813d468f6162e5f"
+          },
+          {
+            "path": "server/ai/planning/CardTracker.ts",
+            "hash": "0e4fb031eadf9b4e97f4bf87fe8f196cedfff223e83e8bf11cd35e70764c9735"
+          },
+          {
+            "path": "server/ai/planning/DynamicSuitEvaluator.ts",
+            "hash": "c1b5271eca9f920a594314696d066a3b8b33178e15b55a3b8b51f99808f8fb20"
+          },
+          {
+            "path": "server/ai/planning/ExactEndgame.ts",
+            "hash": "14e911c63bbec0e7511be897fd287b7996df0d064292ec00cd57eeccc14d87ff"
+          },
+          {
+            "path": "server/ai/planning/LegacyMonteCarloPlanner.ts",
+            "hash": "170c09148e004fe134ff00bf45b1162fc0b5206b999fc0d55c33fe8107f4431c"
+          },
+          {
+            "path": "server/ai/planning/MonteCarloPlanner.ts",
+            "hash": "e8bfe9a51a986bd1e994e8c5e060bf97531ac8727b8a4153b9be1b93e80a4c38"
+          },
+          {
+            "path": "server/ai/planning/OpponentBeliefs.ts",
+            "hash": "962f5a59c9ff52387d6c74ff3ef0c6382cf060a03ceac4cc60297a7fc1b98e06"
+          },
+          {
+            "path": "server/ai/planning/PartnershipStrategy.ts",
+            "hash": "3cd30651d33899fd2f0a4cb8f20e860530d9d5826b18ee4d0bd19ffd07d7f269"
+          },
+          {
+            "path": "server/ai/planning/WorldSampler.ts",
+            "hash": "882a6871e1bb6436e54de296b5e9b0a827d6372dbd7bdfc3edc79fe2a333ad5f"
+          },
+          {
+            "path": "server/ai/v2/beliefs/BeliefState.ts",
+            "hash": "4e06616b36f0b8afc11a8c12e5301c3e2374546a689a527671df6cb3aa4d918b"
+          },
+          {
+            "path": "server/ai/v2/beliefs/OpponentLikelihood.ts",
+            "hash": "9b5a5d92561ca44a3c9ec23edaa0c07eefc89f7aa0bfda76eabe149e1b403207"
+          },
+          {
+            "path": "server/ai/v2/beliefs/ParticleSampler.ts",
+            "hash": "282595604a25d279dc28c94ae2b5fa403f51efa2c6b03d8d68d8e84e91c8a7b9"
+          },
+          {
+            "path": "server/ai/v2/search/ISMCTS.ts",
+            "hash": "ae99de8d248671da4878c7a0af19c61a6d98d16a606f6bbf1f6de1768e78db41"
+          },
+          {
+            "path": "server/ai/v2/simulation/adapters.ts",
+            "hash": "64caff27cade0f30c02d29c5c86f41ed5dfb75ce3aebabcc61c93ca0eaf83945"
+          },
+          {
+            "path": "server/ai/v2/simulation/CompactState.ts",
+            "hash": "8b09ea438f4d03f516a7e63424b4584d14c376852ec4b01124a53e16e0f1ed14"
+          },
+          {
+            "path": "server/ai/v2/simulation/FastSimulator.ts",
+            "hash": "b470807cdc038aa470a0d1066a707f76d8f06a2aa311f3181d936822074f25c9"
+          },
+          {
+            "path": "server/ai/v2/simulation/observation.ts",
+            "hash": "b399f03f1155909be66754295fc7f5ac21032bbe7aaab27b1b68a87e6bff8b05"
+          },
+          {
+            "path": "server/ai/v2/strategy/controlRollout.ts",
+            "hash": "697831b462e87d2d3d6aaadcb7e11b8a29658e27d9690f77d1ae58c2b5ee3e05"
+          },
+          {
+            "path": "server/ai/v2/strategy/DecisionController.ts",
+            "hash": "3741c07fc7c9c71d644a9101236e94e60a6215bbdebf3cb579315d40812101ab"
+          },
+          {
+            "path": "server/ai/v2/strategy/rollout.ts",
+            "hash": "acc8ae17c3eb6d5b80487951d74429c67db9a22a26b58b9dd177b71684147420"
+          },
+          {
+            "path": "server/ai/v3/data/Corpus.ts",
+            "hash": "e3b7920b269044359161fe0235459c61beffebdef3d5ace7b984df6c6417ee96"
+          },
+          {
+            "path": "server/ai/v3/data/Integrity.ts",
+            "hash": "9e7376794e58d3934d7572eb288083aeb3d527ba5becfc5bc49c9fbcf8cfb904"
+          },
+          {
+            "path": "server/ai/v3/data/Observation.ts",
+            "hash": "21d00759f2f029568fdd3b02470830fd71338750a41ff763cb8f53b2584b0e87"
+          },
+          {
+            "path": "server/ai/v3/data/ObservationContext.ts",
+            "hash": "f01bcd0e9845a5102879f15b21fe422b59e6616a06899addc414438024fabfb5"
+          },
+          {
+            "path": "server/engine/BaseRungEngine.ts",
+            "hash": "574a892da5b872323cab9fcc8c831ea16b25e216ccf98d3164c2fcca0e5813f0"
+          },
+          {
+            "path": "server/engine/BundRungEngine.ts",
+            "hash": "6ea131c254c8d5f8e386333167292936988819c7905e733ae6e240d31e830aa6"
+          },
+          {
+            "path": "server/engine/Deck.ts",
+            "hash": "b4a1a08be27072b53d79b889b82d0c3b4eadfadde21ea0f0363e6330e4a5dddd"
+          },
+          {
+            "path": "server/engine/ScoringEngine.ts",
+            "hash": "5c5072dfe942d82f9a36c23852e76e4378c47987529f51347004747fdc55a902"
+          },
+          {
+            "path": "server/engine/SimulationWorld.ts",
+            "hash": "73417613009af8efa3834c467abe517becc7496609cbf8bbca3e9bbae501a75b"
+          },
+          {
+            "path": "server/engine/Snapshot.ts",
+            "hash": "f94a89833a2b14827044887899c1934b62c889b502279d48d2875cfe5185182e"
+          },
+          {
+            "path": "server/engine/TossEngine.ts",
+            "hash": "e47b90b556897d784f897242df4a0ed97ac1f0e20b262d39d6dbf6da82acb679"
+          },
+          {
+            "path": "shared/types.ts",
+            "hash": "40795d961dcdfc810575725fb7ae16f361b721796f8ac0d128b1296b732d6e23"
+          },
+          {
+            "path": "shared/visibility.ts",
+            "hash": "391c8d46982ec516aa9aececea36c43844984660d6771930d417c9f403de0e9e"
+          }
+        ]
+      },
+      "splitCounts": {
+        "train": {
+          "deals": 3,
+          "samples": 115
+        },
+        "validation": {
+          "deals": 3,
+          "samples": 151
+        },
+        "holdout": {
+          "deals": 3,
+          "samples": 95
+        }
+      },
+      "generationMs": 6770.2633000000005,
+      "epochsRun": 3,
+      "bestEpoch": 3,
+      "trainingSeconds": 0.5410670000001119,
+      "training": {
+        "samples": 115,
+        "loss": 0.7166720846424932,
+        "agreement": 0.8695652173913043,
+        "multiSamples": 93,
+        "multiAgreement": 0.8387096774193549
+      },
+      "validation": {
+        "samples": 151,
+        "loss": 1.1135644975876966,
+        "agreement": 0.5033112582781457,
+        "multiSamples": 121,
+        "multiAgreement": 0.38016528925619836
+      },
+      "holdout": {
+        "all": {
+          "samples": 95,
+          "deals": 3,
+          "agreement": 0.5473684210526316,
+          "loss": 1.1034199546223167,
+          "legalCompliance": 1,
+          "partnerOpportunities": 18,
+          "modelOvertakes": 9,
+          "teacherOvertakes": 8,
+          "knownTrumpDecisions": 84,
+          "modelTrumpUses": 27,
+          "teacherTrumpUses": 24
+        },
+        "multi": {
+          "samples": 77,
+          "deals": 3,
+          "agreement": 0.44155844155844154,
+          "loss": 1.3613622816768842,
+          "legalCompliance": 1,
+          "partnerOpportunities": 14,
+          "modelOvertakes": 8,
+          "teacherOvertakes": 7,
+          "knownTrumpDecisions": 68,
+          "modelTrumpUses": 21,
+          "teacherTrumpUses": 18
+        },
+        "caller": {
+          "samples": 23,
+          "deals": 3,
+          "agreement": 0.6086956521739131,
+          "loss": 1.1679420591262748,
+          "legalCompliance": 1,
+          "partnerOpportunities": 7,
+          "modelOvertakes": 3,
+          "teacherOvertakes": 2,
+          "knownTrumpDecisions": 23,
+          "modelTrumpUses": 10,
+          "teacherTrumpUses": 7
+        },
+        "noncaller": {
+          "samples": 72,
+          "deals": 3,
+          "agreement": 0.5277777777777778,
+          "loss": 1.0828087267946633,
+          "legalCompliance": 1,
+          "partnerOpportunities": 11,
+          "modelOvertakes": 6,
+          "teacherOvertakes": 6,
+          "knownTrumpDecisions": 61,
+          "modelTrumpUses": 17,
+          "teacherTrumpUses": 17
+        },
+        "hidden": {
+          "samples": 14,
+          "deals": 1,
+          "agreement": 0.5,
+          "loss": 1.214462338856779,
+          "legalCompliance": 1,
+          "partnerOpportunities": 3,
+          "modelOvertakes": 1,
+          "teacherOvertakes": 2,
+          "knownTrumpDecisions": 3,
+          "modelTrumpUses": 1,
+          "teacherTrumpUses": 0
+        },
+        "revealed": {
+          "samples": 81,
+          "deals": 3,
+          "agreement": 0.5555555555555556,
+          "loss": 1.0842274437669777,
+          "legalCompliance": 1,
+          "partnerOpportunities": 15,
+          "modelOvertakes": 8,
+          "teacherOvertakes": 6,
+          "knownTrumpDecisions": 81,
+          "modelTrumpUses": 26,
+          "teacherTrumpUses": 24
+        },
+        "partnerWinning": {
+          "samples": 18,
+          "deals": 3,
+          "agreement": 0.6111111111111112,
+          "loss": 0.7807602776432341,
+          "legalCompliance": 1,
+          "partnerOpportunities": 18,
+          "modelOvertakes": 9,
+          "teacherOvertakes": 8,
+          "knownTrumpDecisions": 16,
+          "modelTrumpUses": 6,
+          "teacherTrumpUses": 5
+        },
+        "partnerWinningMulti": {
+          "samples": 14,
+          "deals": 3,
+          "agreement": 0.5,
+          "loss": 1.0038346426841582,
+          "legalCompliance": 1,
+          "partnerOpportunities": 14,
+          "modelOvertakes": 8,
+          "teacherOvertakes": 7,
+          "knownTrumpDecisions": 12,
+          "modelTrumpUses": 5,
+          "teacherTrumpUses": 4
+        },
+        "early": {
+          "samples": 47,
+          "deals": 3,
+          "agreement": 0.5957446808510638,
+          "loss": 1.175872748496853,
+          "legalCompliance": 1,
+          "partnerOpportunities": 8,
+          "modelOvertakes": 3,
+          "teacherOvertakes": 3,
+          "knownTrumpDecisions": 36,
+          "modelTrumpUses": 14,
+          "teacherTrumpUses": 13
+        },
+        "middle": {
+          "samples": 32,
+          "deals": 3,
+          "agreement": 0.46875,
+          "loss": 1.1927989279333395,
+          "legalCompliance": 1,
+          "partnerOpportunities": 6,
+          "modelOvertakes": 3,
+          "teacherOvertakes": 2,
+          "knownTrumpDecisions": 32,
+          "modelTrumpUses": 4,
+          "teacherTrumpUses": 4
+        },
+        "late": {
+          "samples": 16,
+          "deals": 1,
+          "agreement": 0.5625,
+          "loss": 0.7118319259938223,
+          "legalCompliance": 1,
+          "partnerOpportunities": 4,
+          "modelOvertakes": 3,
+          "teacherOvertakes": 3,
+          "knownTrumpDecisions": 16,
+          "modelTrumpUses": 9,
+          "teacherTrumpUses": 7
+        },
+        "CLOSE_TRUMP": {
+          "samples": 20,
+          "deals": 1,
+          "agreement": 0.55,
+          "loss": 1.2716225153528693,
+          "legalCompliance": 1,
+          "partnerOpportunities": 4,
+          "modelOvertakes": 1,
+          "teacherOvertakes": 2,
+          "knownTrumpDecisions": 9,
+          "modelTrumpUses": 3,
+          "teacherTrumpUses": 1
+        },
+        "OPEN_TRUMP": {
+          "samples": 51,
+          "deals": 1,
+          "agreement": 0.5098039215686274,
+          "loss": 1.055039904576571,
+          "legalCompliance": 1,
+          "partnerOpportunities": 10,
+          "modelOvertakes": 6,
+          "teacherOvertakes": 5,
+          "knownTrumpDecisions": 51,
+          "modelTrumpUses": 15,
+          "teacherTrumpUses": 12
+        },
+        "BWINJI": {
+          "samples": 24,
+          "deals": 1,
+          "agreement": 0.625,
+          "loss": 1.0660587603607323,
+          "legalCompliance": 1,
+          "partnerOpportunities": 4,
+          "modelOvertakes": 2,
+          "teacherOvertakes": 1,
+          "knownTrumpDecisions": 24,
+          "modelTrumpUses": 9,
+          "teacherTrumpUses": 11
+        },
+        "position0": {
+          "samples": 23,
+          "deals": 3,
+          "agreement": 0.21739130434782608,
+          "loss": 2.0300496623243807,
+          "legalCompliance": 1,
+          "partnerOpportunities": 0,
+          "modelOvertakes": 0,
+          "teacherOvertakes": 0,
+          "knownTrumpDecisions": 20,
+          "modelTrumpUses": 6,
+          "teacherTrumpUses": 5
+        },
+        "position1": {
+          "samples": 24,
+          "deals": 3,
+          "agreement": 0.7916666666666666,
+          "loss": 0.698978341782794,
+          "legalCompliance": 1,
+          "partnerOpportunities": 0,
+          "modelOvertakes": 0,
+          "teacherOvertakes": 0,
+          "knownTrumpDecisions": 20,
+          "modelTrumpUses": 6,
+          "teacherTrumpUses": 7
+        },
+        "position2": {
+          "samples": 24,
+          "deals": 3,
+          "agreement": 0.6666666666666666,
+          "loss": 0.8275867728466522,
+          "legalCompliance": 1,
+          "partnerOpportunities": 12,
+          "modelOvertakes": 6,
+          "teacherOvertakes": 6,
+          "knownTrumpDecisions": 23,
+          "modelTrumpUses": 8,
+          "teacherTrumpUses": 8
+        },
+        "position3": {
+          "samples": 24,
+          "deals": 3,
+          "agreement": 0.5,
+          "loss": 0.895674612689693,
+          "legalCompliance": 1,
+          "partnerOpportunities": 6,
+          "modelOvertakes": 3,
+          "teacherOvertakes": 2,
+          "knownTrumpDecisions": 21,
+          "modelTrumpUses": 7,
+          "teacherTrumpUses": 4
+        }
+      },
+      "runtime": {
+        "python": "3.12.14",
+        "numpy": "2.2.3",
+        "cpu": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+        "threads": "2"
+      },
+      "checkpoint": "server/ai/models/experiments/v3/audit-ablation689-stable-fit-v2/checkpoint.json",
+      "checkpointSHA256": "4b8dd75bb2ff1621b94e15bbb2ff5950730e0278c7ecf5977c605fbccecdff5b",
+      "checkpointBytes": 4538463,
+      "exportParity": true,
+      "trainingSourceSHA256": "4f8e9c8d39f26f738b2ba39445c82cbbfeb3c1e91ee9c9e9b85861b31195906b"
+    }
+  },
+  "limitations": [
+    "Plumbing smoke only: three training deals and one initialization seed do not support a quality or gameplay claim.",
+    "No prior held-out pools were scored or used for tuning; these are new matched pilot seeds.",
+    "689 adds15360 parameters, so a powered context ablation should control initialization and repeat seeds.",
+    "Full local checkpoints remain in ignored experiment directories; historical checkpoints were not overwritten."
+  ]
+}

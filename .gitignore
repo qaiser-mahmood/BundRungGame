@@ -47,3 +47,10 @@ gameplay-mixed.local.log
 *.local.log
 *.local.json
 __pycache__/
+.venv/
+.venv-msys/
+.bundrung-state/
+.game-state/
+playwright-report/
+test-results/
+server/ai/models/.checkpoint-test-*/

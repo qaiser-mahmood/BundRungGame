@@ -7,7 +7,7 @@ import {MLPPolicy,PolicyInference} from '../server/ai/v3/learning/MLPPolicy';
 import {readDataset} from './v3-partnership-data';
 import {PartnershipRow} from './v3-partnership-common';
 import type {Split} from '../server/ai/v3/data/Corpus';
-export function loadPolicy(path:string):PolicyInference {const d=JSON.parse(readFileSync(path,'utf8'));return d.schema==='bundrung-v3-mlp/v1'?MLPPolicy.load(path):TeacherPolicy.load(path);}
+export function loadPolicy(path:string):PolicyInference {const d=JSON.parse(readFileSync(path,'utf8'));return ['bundrung-v3-mlp/v1','bundrung-v3-mlp/v2'].includes(d.schema)?MLPPolicy.load(path):TeacherPolicy.load(path);}
 export function scoreRows(model:PolicyInference,rows:PartnershipRow[]){
  const start=performance.now(),predictions=rows.map(r=>{const p=model.probabilities(r.x,r.mask),a=r.mask.reduce((best,m,i)=>m&&(best<0||p[i]>p[best])?i:best,-1);if(!r.mask[a])throw Error('V3_ILLEGAL_INFERENCE');return {a,loss:-Math.log(Math.max(1e-15,p[r.label]))};}),inferenceMs=performance.now()-start;
  const groups:Record<string,(r:PartnershipRow)=>boolean>={all:()=>true,multi:r=>r.mask.reduce((a,b)=>a+b,0)>1,caller:r=>r.caller,noncaller:r=>!r.caller,hidden:r=>!r.revealed,revealed:r=>r.revealed,partnerWinning:r=>r.partnerWinning,partnerWinningMulti:r=>r.partnerWinning&&r.mask.reduce((a,b)=>a+b,0)>1,early:r=>r.trick<=4,middle:r=>r.trick>=5&&r.trick<=9,late:r=>r.trick>=10};

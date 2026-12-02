@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
@@ -40,6 +41,9 @@ interface TutorialStep {
 }
 
 export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialogRef, isOpen, onClose);
+
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
 
   // Interactive demo states
@@ -248,7 +252,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Game tutorial" tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -283,6 +287,7 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ isOpen, onClose })
             }}
             className="p-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer border border-slate-700"
             title="Close Tutorial"
+            aria-label="Close tutorial"
           >
             <X className="w-4 h-4" />
           </button>

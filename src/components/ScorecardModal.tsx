@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { motion } from 'framer-motion';
 import { ScorecardState, ScorecardEntry, TeamId } from '../../shared/types';
 import { Award, BookOpen, Clock, AlertTriangle, X } from 'lucide-react';
@@ -18,6 +19,9 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
   teamNames,
   onClose,
 }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialogRef, true, onClose);
+
   const [activeTab, setActiveTab] = useState<'current' | 'matrix' | 'history'>('current');
 
   const dealerScore = scorecard.dealerScore;
@@ -25,7 +29,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
   const activeDealerTeamName = activeDealerTeam === 'TEAM_1' ? (teamNames?.TEAM_1 || 'Team 1') : (teamNames?.TEAM_2 || 'Team 2');
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Scorecard" tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -48,6 +52,7 @@ export const ScorecardModal: React.FC<ScorecardModalProps> = ({
           </div>
           <button
             onClick={onClose}
+            aria-label="Close scorecard"
             className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition"
           >
             <X className="w-5 h-5" />

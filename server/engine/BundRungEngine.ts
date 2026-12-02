@@ -21,6 +21,8 @@ import { Deck } from './Deck';
 import { TossEngine } from './TossEngine';
 import { ScoringEngine, ScoreCalculationInput } from './ScoringEngine';
 import { BaseRungEngine } from './BaseRungEngine';
+import {createHash} from 'node:crypto';
+import {encodeSnapshot,decodeSnapshot,restoreSnapshotFields} from './Snapshot';
 
 export class BundRungEngine extends BaseRungEngine {
   private simulationToss?: Pick<PublicGameState, 'tossCardsRemaining' | 'tossDraws' | 'tossDrawHistory' | 'tossDrawnThisRound' | 'tossRound' | 'tiedPlayerIds'>;
@@ -176,16 +178,54 @@ export class BundRungEngine extends BaseRungEngine {
   }
 
   // --- Seat & Player Management ---
+  private requireRosterMutable():void {
+    if(!['WAITING_FOR_PLAYERS','TEAM_FORMATION'].includes(this.phase))throw new Error('Teams and seats can only change in the lobby');
+  }
+
+  public override setGameType(gameType: import('../../shared/types').GameType):void {
+    if(gameType!=='BUND_RUNG')throw new Error('Only Bund Rung is currently supported');
+    if(gameType!==this.gameType)this.requireRosterMutable();
+    super.setGameType(gameType);
+  }
+
+  public setPlayerConnected(playerId:string,connected:boolean):void {
+    const player=this.players.find(p=>p.id===playerId);if(!player)throw new Error('Player not found');
+    player.isConnected=connected;
+  }
+
+  /** Complete referee state for the server's private snapshot store, never a wire payload. */
+  public exportSnapshot(){
+    const state=encodeSnapshot(this),schema='bundrung-engine-snapshot/v1';
+    return {schema,state,sha256:createHash('sha256').update(JSON.stringify(state)).digest('hex')};
+  }
+
+  public static fromSnapshot(snapshot:unknown):BundRungEngine {
+    if(!snapshot||typeof snapshot!=='object')throw new Error('INVALID_ENGINE_SNAPSHOT');
+    const data=snapshot as ReturnType<BundRungEngine['exportSnapshot']>;
+    if(data.schema!=='bundrung-engine-snapshot/v1'||JSON.stringify(data.state).length>8*1024*1024||createHash('sha256').update(JSON.stringify(data.state)).digest('hex')!==data.sha256)throw new Error('INVALID_ENGINE_SNAPSHOT');
+    const engine=new BundRungEngine(true);restoreSnapshotFields(engine,decodeSnapshot(data.state));
+    const phases=['WAITING_FOR_PLAYERS','TEAM_FORMATION','INITIAL_TOSS','TOSS_TIE_BREAKER','TOSS_COMPLETE','PRE_DEAL_SHUFFLE','PRE_DEAL_CUT','DEALING_PASS_1','BIDDING_PHASE','DEALING_PASS_2','TRICK_PLAYING','GAME_RESOLVED','MATCH_OVER'];
+    if(engine.gameType!=='BUND_RUNG'||!phases.includes(engine.phase)||!Array.isArray(engine.players)||engine.players.length>4||new Set(engine.players.map(p=>p.id)).size!==engine.players.length||!(engine.faceDownChallengeVotes instanceof Map)||!(engine.shownHandPlayerIds instanceof Set)||!(engine.surrenderVotes.TEAM_1 instanceof Set)||!(engine.surrenderVotes.TEAM_2 instanceof Set))throw new Error('INVALID_ENGINE_SNAPSHOT');
+    const seats=BaseRungEngine.SEAT_ORDER;
+    for(const [i,p] of engine.players.entries())if(typeof p.id!=='string'||!p.id||['__proto__','constructor','prototype'].includes(p.id)||p.seat!==seats[i]||p.team!==BaseRungEngine.getTeamForSeat(seats[i])||!Array.isArray(engine.hands[p.id]))throw new Error('INVALID_ENGINE_SNAPSHOT');
+    if(!['WAITING_FOR_PLAYERS','TEAM_FORMATION'].includes(engine.phase)&&engine.players.length!==4)throw new Error('INVALID_ENGINE_SNAPSHOT');
+    const canonical=new Map(new Deck().getCards().map(c=>[c.id,c]));
+    const held=[...Object.values(engine.hands).flat(),...(engine.trumpCard?[engine.trumpCard]:[])];
+    if(new Set(held.map(c=>c.id)).size!==held.length||held.some(c=>{const x=canonical.get(c.id);return !x||x.suit!==c.suit||x.rank!==c.rank||x.playValue!==c.playValue||x.tossValue!==c.tossValue;}))throw new Error('INVALID_ENGINE_SNAPSHOT');
+    if(!Number.isSafeInteger(engine.dealerIndex)||!Number.isSafeInteger(engine.currentTurnPlayerIndex)||engine.dealerIndex<0||engine.currentTurnPlayerIndex<0||engine.dealerIndex>=Math.max(1,engine.players.length)||engine.currentTurnPlayerIndex>=Math.max(1,engine.players.length))throw new Error('INVALID_ENGINE_SNAPSHOT');
+    engine.getPublicState();return engine;
+  }
+
   public addPlayer(id: string, name: string, isBot: boolean = false): Player {
-    if (this.players.length >= 4) {
-      throw new Error('Game room is full (4 players already joined)');
-    }
     const existingIndex = this.players.findIndex((p) => p.id === id);
     if (existingIndex !== -1) {
       this.players[existingIndex].name = name;
       this.players[existingIndex].isConnected = true;
       return this.players[existingIndex];
     }
+    this.requireRosterMutable();
+    if(!id||['__proto__','constructor','prototype'].includes(id))throw new Error('Invalid player ID');
+    if (this.players.length >= 4)throw new Error('Game room is full (4 players already joined)');
 
     const seats: SeatPosition[] = ['BOTTOM', 'RIGHT', 'TOP', 'LEFT'];
     const seat = seats[this.players.length];
@@ -283,6 +323,7 @@ export class BundRungEngine extends BaseRungEngine {
   }
 
   public fillWithBots(): void {
+    this.requireRosterMutable();
     const botNames = ['Zara', 'Arjun', 'Bilal', 'Hamza', 'Ayesha', 'Tariq'];
     let nameIdx = 0;
     while (this.players.length < 4) {
@@ -292,6 +333,7 @@ export class BundRungEngine extends BaseRungEngine {
   }
 
   public swapPlayerSeats(player1Id: string, player2Id: string): void {
+    this.requireRosterMutable();
     const idx1 = this.players.findIndex((p) => p.id === player1Id);
     const idx2 = this.players.findIndex((p) => p.id === player2Id);
     if (idx1 === -1 || idx2 === -1) {
@@ -303,6 +345,8 @@ export class BundRungEngine extends BaseRungEngine {
   }
 
   public assignTeams(team1PlayerIds: string[], team2PlayerIds: string[]): void {
+    this.requireRosterMutable();
+    if(!Array.isArray(team1PlayerIds)||!Array.isArray(team2PlayerIds)||new Set([...team1PlayerIds,...team2PlayerIds]).size!==4)throw new Error('Team assignment requires four distinct players');
     if (team1PlayerIds.length !== 2 || team2PlayerIds.length !== 2) {
       throw new Error('Each team must have exactly 2 players');
     }
@@ -330,10 +374,12 @@ export class BundRungEngine extends BaseRungEngine {
   }
 
   public setTeamAndSeat(playerId: string, team: TeamId, seat: SeatPosition): void {
+    this.requireRosterMutable();
     const player = this.players.find((p) => p.id === playerId);
     if (!player) throw new Error('Player not found');
-    player.team = team;
-    player.seat = seat;
+    const slot=BaseRungEngine.SEAT_ORDER.indexOf(seat),index=this.players.indexOf(player);
+    if(slot<0||slot>=this.players.length||team!==BaseRungEngine.getTeamForSeat(seat))throw new Error('Seat and team must match an available table position');
+    [this.players[index],this.players[slot]]=[this.players[slot],this.players[index]];this.refreshSeatsAndTeams();
   }
 
   public hasSwappedSeats(): boolean {
@@ -342,6 +388,7 @@ export class BundRungEngine extends BaseRungEngine {
   }
 
   public startWithoutToss(): void {
+    if(this.phase!=='TEAM_FORMATION'||!this.isPostKhoti||this.hasSwappedSeats())throw new Error('A completed match with unchanged seats is required');
     if (this.players.length !== 4) {
       throw new Error('Cannot start game without 4 players');
     }
@@ -353,6 +400,7 @@ export class BundRungEngine extends BaseRungEngine {
 
   // --- Phase 3: Interactive Toss Mechanics ---
   public startInitialToss(): void {
+    if(this.phase!=='TEAM_FORMATION')throw new Error('Toss can only begin after team formation');
     if (this.players.length !== 4) {
       throw new Error('Cannot start toss without 4 players');
     }
@@ -1041,10 +1089,9 @@ export class BundRungEngine extends BaseRungEngine {
     }
   }
 
-  public respondToFaceDownTrump(data: { willPlay: boolean }): void {
-    const caller = this.players.find((p) => p.id === this.faceDownLeadPlayerId);
-    const defPlayer = this.players.find((p) => caller && p.team !== caller.team) || this.players[0];
-    this.respondToFaceDownRung(defPlayer.id, data.willPlay);
+  public respondToFaceDownTrump(playerId:string,data: { willPlay: boolean }): void {
+    if(typeof playerId!=='string'||typeof data?.willPlay!=='boolean')throw new Error('An authenticated defender is required');
+    this.respondToFaceDownRung(playerId, data.willPlay);
   }
 
   // --- Phase 6: Trick Playing & Bund Rules ---
@@ -1553,6 +1600,7 @@ export class BundRungEngine extends BaseRungEngine {
   }
 
   public startNextGameWithSameRoster(): void {
+    if(this.phase!=='GAME_RESOLVED'&&!this.isMatchOver)throw new Error('Current game has not finished');
     if (this.isMatchOver) {
       this.startNewMatch();
       return;
@@ -1601,6 +1649,7 @@ export class BundRungEngine extends BaseRungEngine {
   }
 
   public startNewMatch(): void {
+    if(!this.isMatchOver||this.players.length!==4)throw new Error('Current match has not finished');
     const currentDealer = this.players[this.dealerIndex];
     const isDealerTeamKhoti = this.losingTeamKhoti === currentDealer?.team;
 

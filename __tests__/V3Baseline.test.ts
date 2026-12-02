@@ -37,7 +37,7 @@ describe('V3 offline baseline training scaffolding, not trained expert models',(
  it('atomically roundtrips strict isolated checkpoints, rejects hash/schema/symlinks and preserves canonical bytes',()=>{
   const canonical='server/ai/models/bund_rung_brain.json',hash=()=>createHash('sha256').update(readFileSync(canonical)).digest('hex'),before=hash(),dir=experimentRoot()+'/'+randomUUID();mkdirSync(dir,{recursive:true});
   try{const model=emptyBaseline(),p=payload(model,'a'.repeat(64),'b'.repeat(64));saveCheckpoint(dir+'/unit.json',p);const loaded=loadCheckpoint(dir+'/unit.json');expect(loaded.data).toEqual(p);expect(loaded.heads.card.trainingRows).toBe(0);
-   expect(()=>saveCheckpoint(canonical,p)).toThrow('V3_EXPERIMENT_PATH_ONLY');symlinkSync(process.cwd()+'/server/ai/models',dir+'/alias','dir');expect(()=>saveCheckpoint(dir+'/alias/bund_rung_brain.json',p)).toThrow('V3_SYMLINK_PATH');
+   expect(()=>saveCheckpoint(canonical,p)).toThrow('V3_EXPERIMENT_PATH_ONLY');symlinkSync(process.cwd()+'/server/ai/models',dir+'/alias',process.platform==='win32'?'junction':'dir');expect(()=>saveCheckpoint(dir+'/alias/bund_rung_brain.json',p)).toThrow('V3_SYMLINK_PATH');
    const damaged=JSON.parse(readFileSync(dir+'/unit.json','utf8'));damaged.data.heads.card.weights[0]=.5;writeFileSync(dir+'/bad.json',JSON.stringify(damaged));expect(()=>loadCheckpoint(dir+'/bad.json')).toThrow('V3_CHECKPOINT_HASH');
    damaged.data.featureSchema='future';writeFileSync(dir+'/future.json',JSON.stringify(damaged));expect(()=>loadCheckpoint(dir+'/future.json')).toThrow('V3_CHECKPOINT_SCHEMA');expect(readdirSync(dir).some(p=>p.endsWith('.tmp'))).toBe(false);expect(hash()).toBe(before);
   }finally{rmSync(dir,{recursive:true,force:true});}

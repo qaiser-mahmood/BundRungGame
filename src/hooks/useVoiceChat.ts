@@ -152,7 +152,7 @@ export function useVoiceChat({ socket, myPlayerId, players }: UseVoiceChatProps)
       scriptProcessorRef.current = processor;
 
       processor.onaudioprocess = (e) => {
-        if (isMutedRef.current || !socketRef.current) {
+        if (isMutedRef.current || !socketRef.current?.connected) {
           setMicAudioLevel(0);
           return;
         }
@@ -207,9 +207,12 @@ export function useVoiceChat({ socket, myPlayerId, players }: UseVoiceChatProps)
 
   // Toggle Mute / Unmute
   const toggleMic = useCallback(async () => {
-    const audioCtx = getAudioContext();
-    if (audioCtx.state === 'suspended') {
-      await audioCtx.resume().catch(() => {});
+    try {
+      const audioCtx = getAudioContext();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+    } catch {
+      setMicPermissionDenied(true);
+      return;
     }
 
     if (!mediaStreamRef.current) {
