@@ -53,3 +53,4 @@ __pycache__/
 .game-state/
 playwright-report/
 test-results/
+server/ai/models/.checkpoint-test-*/
