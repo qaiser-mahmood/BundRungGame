@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, lazy, Suspense } from 'react';
 import { io, Socket } from 'socket.io-client';
 import {
   FullClientGameState,
@@ -8,6 +8,7 @@ import {
   TeamId,
   OpenTrumpModifier,
   GameType,
+  JoinLobbyResult,
 } from '../shared/types';
 import { WelcomePortal } from './components/WelcomePortal';
 import { LobbyView } from './components/LobbyView';
@@ -15,12 +16,14 @@ import { TossModal } from './components/TossModal';
 import { CutModal } from './components/CutModal';
 import { BiddingModal } from './components/BiddingModal';
 import { TableLayout } from './components/TableLayout';
-import { ScorecardModal } from './components/ScorecardModal';
-import { GameOverModal } from './components/GameOverModal';
-import { TutorialModal } from './components/TutorialModal';
 import { useVoiceChat } from './hooks/useVoiceChat';
 import { Mic, MicOff, Volume2, VolumeX } from 'lucide-react';
 import { sound } from './utils/sound';
+import { browserStorage, createSeatToken, forgetSeat, readSeat, roomFromSearch, saveSeat, sessionExpired, type SavedSeat } from './utils/clientSession';
+
+const ScorecardModal = lazy(() => import('./components/ScorecardModal').then(module => ({ default: module.ScorecardModal })));
+const GameOverModal = lazy(() => import('./components/GameOverModal').then(module => ({ default: module.GameOverModal })));
+const TutorialModal = lazy(() => import('./components/TutorialModal').then(module => ({ default: module.TutorialModal })));
 
 export const App: React.FC = () => {
   const [socket, setSocket] = useState<Socket<ServerToClientEvents, ClientToServerEvents> | null>(null);
@@ -30,6 +33,14 @@ export const App: React.FC = () => {
   const [showScorecardModal, setShowScorecardModal] = useState<boolean>(false);
   const [showTutorialModal, setShowTutorialModal] = useState<boolean>(false);
   const [notification, setNotification] = useState<{ message: string; type?: string } | null>(null);
+  const [roomId] = useState(() => roomFromSearch(window.location.search));
+  const [initialSeat] = useState(() => readSeat(browserStorage(), roomId));
+  const activeSeat = useRef<SavedSeat | null>(initialSeat);
+  const [connection, setConnection] = useState<'connecting' | 'connected' | 'reconnecting' | 'failed'>('connecting');
+  const [connectionMessage, setConnectionMessage] = useState('Connecting to the table…');
+  const [isJoining, setIsJoining] = useState(false);
+  const [sessionReady, setSessionReady] = useState(false);
+  const requestJoin = useRef<((name: string, gameType: GameType, token?: string) => void) | null>(null);
 
   const {
     isMicMuted,
@@ -39,6 +50,7 @@ export const App: React.FC = () => {
     mutedPlayerIds,
     toggleMic,
     toggleDeafen,
+    micPermissionDenied,
   } = useVoiceChat({
     socket,
     myPlayerId,
@@ -46,6 +58,10 @@ export const App: React.FC = () => {
   });
   // Initialize Socket connection
   useEffect(() => {
+    let active = true;
+    let joining = false;
+    let requestVersion = 0;
+    let joinTimeout: ReturnType<typeof setTimeout> | null = null;
     const isLocalDevVite = typeof window !== 'undefined' && (window.location.port === '5173' || window.location.port === '3000');
     const serverUrl =
       (import.meta as any).env?.VITE_SERVER_URL ||
@@ -61,39 +77,125 @@ export const App: React.FC = () => {
       reconnectionDelay: 1000,
     });
 
+    const join = (name: string, gameType: GameType, token?: string) => {
+      if (!socketInstance.connected) { setNotification({ message: 'Reconnect before joining the table.', type: 'error' }); return; }
+      if (joining) return;
+      if (!token) {
+        try {
+          const proposed: SavedSeat = { token: createSeatToken(), playerName: name, gameType, pending: true };
+          activeSeat.current = proposed;
+          token = proposed.token;
+          saveSeat(browserStorage(), roomId, proposed);
+        } catch {
+          setNotification({ message: 'Secure seat recovery is unavailable in this browser. Please use a current browser and try again.', type: 'error' });
+          return;
+        }
+      }
+      joining = true;
+      const version = ++requestVersion;
+      setIsJoining(true);
+      setSessionReady(false);
+      setNotification(null);
+      const finish = (result?: JoinLobbyResult, timedOut = false) => {
+        if (!active || version !== requestVersion) return;
+        if (joinTimeout) clearTimeout(joinTimeout);
+        joinTimeout = null;
+        joining = false;
+        setIsJoining(false);
+        if (timedOut || !result?.ok || !result.sessionToken || !result.playerId) {
+          if (!timedOut && token && sessionExpired(result?.error)) { forgetSeat(browserStorage(), roomId); activeSeat.current = null; }
+          setNotification({ message: timedOut ? 'Could not confirm your seat. Reconnect and try again.' : result?.error || 'Could not join the table.', type: 'error' });
+          setShowWelcomePortal(true);
+          setMyPlayerId('');
+          return;
+        }
+        const seat: SavedSeat = { token: result.sessionToken, playerName: name, gameType };
+        activeSeat.current = seat;
+        if (!saveSeat(browserStorage(), result.roomId || roomId, seat)) setNotification({ message: 'Joined. Browser storage is unavailable, so keep this tab open to retain your seat.', type: 'warning' });
+        setMyPlayerId(result.playerId);
+        setSessionReady(true);
+        setShowWelcomePortal(false);
+      };
+      joinTimeout = setTimeout(() => finish(undefined, true), 10000);
+      socketInstance.emit('joinLobby', { playerName: name, roomId, gameType, sessionToken: token, createSession: activeSeat.current?.pending === true }, result => finish(result));
+    };
+    requestJoin.current = join;
     socketInstance.on('connect', () => {
-      console.log('Connected to Bund Rung server with socket ID:', socketInstance.id);
+      setConnection('connected');
+      setConnectionMessage('Connected to the table.');
+      const seat = activeSeat.current;
+      if (seat) join(seat.playerName, seat.gameType, seat.token);
     });
+    socketInstance.on('disconnect', () => {
+      joining = false;
+      requestVersion++;
+      if (joinTimeout) clearTimeout(joinTimeout);
+      joinTimeout = null;
+      setConnection('reconnecting');
+      setConnectionMessage('Connection lost. Reconnecting to your table…');
+      setSessionReady(false);
+      setIsJoining(false);
+    });
+    socketInstance.on('connect_error', () => {
+      setConnectionMessage('Unable to reach the server. Retrying…');
+      setSessionReady(false);
+    });
+    const reconnectFailed = () => {
+      if (!active) return;
+      setConnection('failed');
+      setConnectionMessage('Connection failed. Check your connection and retry.');
+    };
+    socketInstance.io.on('reconnect_failed', reconnectFailed);
 
     socketInstance.on('gameStateUpdated', (state: FullClientGameState) => {
       setGameState(state);
-      if (state.privateState.myPlayerId) {
-        setMyPlayerId(state.privateState.myPlayerId);
-        const me = state.publicState.players.find((p) => p.id === state.privateState.myPlayerId);
-        if (me) {
-          setShowWelcomePortal(false);
-        }
-      }
+      setMyPlayerId(state.privateState.myPlayerId || '');
     });
 
     socketInstance.on('notification', (data) => {
       setNotification(data);
-      setTimeout(() => setNotification(null), 3500);
     });
 
     setSocket(socketInstance);
 
     return () => {
+      active = false;
+      if (joinTimeout) clearTimeout(joinTimeout);
+      requestJoin.current = null;
+      socketInstance.removeAllListeners();
+      socketInstance.io.off('reconnect_failed', reconnectFailed);
       socketInstance.disconnect();
     };
-  }, []);
+  }, [roomId]);
+
+  useEffect(() => {
+    if (!notification || notification.type === 'error') return;
+    const timer = setTimeout(() => setNotification(null), 6000);
+    return () => clearTimeout(timer);
+  }, [notification]);
+  const retryConnection = () => { setConnection('connecting'); setConnectionMessage('Reconnecting to the table…'); socket?.disconnect().connect(); };
+  const waitingPlayers = gameState?.publicState.players.filter(player => !player.isBot && !player.isConnected) || [];
+  const notices = (
+    <div data-table-notices className="fixed top-2 left-1/2 -translate-x-1/2 z-[100] flex w-[min(94vw,38rem)] flex-col gap-2">
+      {(connection !== 'connected' || isJoining) && <div role="status" aria-live="polite" className="rounded-xl border border-amber-400 bg-slate-950 p-3 text-sm text-amber-200 shadow-xl flex items-center justify-between gap-3">
+        <span>{isJoining ? 'Confirming your seat…' : connectionMessage}</span>
+        {!isJoining && <button type="button" onClick={retryConnection} className="rounded bg-amber-400 px-3 py-1 font-bold text-slate-950">Retry</button>}
+      </div>}
+      {notification && <div role={notification.type === 'error' ? 'alert' : 'status'} className="rounded-xl border border-amber-400 bg-slate-950 p-3 text-sm text-white shadow-xl flex items-center justify-between gap-3">
+        <span>{notification.message}</span><button type="button" onClick={() => setNotification(null)} aria-label="Dismiss notification" className="rounded bg-slate-700 px-2 py-1">×</button>
+      </div>}
+      {micPermissionDenied && <div role="alert" className="rounded-xl border border-red-400 bg-slate-950 p-3 text-sm text-red-200 shadow-xl">Microphone unavailable. Allow microphone access in your browser, then try Enable Microphone again. You can continue playing without voice.</div>}
+      {connection === 'connected' && !showWelcomePortal && waitingPlayers.length > 0 && <div role="status" className="rounded-xl border border-amber-400 bg-slate-950 p-3 text-sm text-amber-200 shadow-xl">Waiting for {waitingPlayers.map(player => player.name).join(', ')} to reconnect. Their seats are held for up to {Math.round((gameState?.session?.reconnectGraceMs || 120000) / 1000)} seconds.</div>}
+    </div>
+  );
 
   if (!gameState || !socket) {
     return (
       <div className="h-full w-full flex items-center justify-center bg-slate-950 text-amber-300">
+        {notices}
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-4 border-amber-400 border-t-transparent rounded-full animate-spin" />
-          <div className="font-cinzel text-lg tracking-wider">Connecting to Bund Rung Engine...</div>
+          <div role="status" className="font-cinzel text-lg tracking-wider">{connection === 'failed' ? 'Table unavailable' : 'Loading the table…'}</div>
         </div>
       </div>
     );
@@ -101,43 +203,48 @@ export const App: React.FC = () => {
 
   const { publicState, privateState } = gameState;
   const phase = publicState.phase;
+  const canAct = connection === 'connected' && Boolean(socket.connected) && sessionReady && !isJoining && waitingPlayers.length === 0;
+
+  const sendGame = (action: () => void) => {
+    if (!socket.connected || !canAct) { setNotification({ message: 'Wait for the table connection before taking an action.', type: 'warning' }); return; }
+    action();
+  };
 
   // Handlers
   const handleWelcomeJoin = (name: string, gameType: GameType) => {
-    socket.emit('joinLobby', { playerName: name, gameType });
-    setShowWelcomePortal(false);
+    requestJoin.current?.(name, gameType, activeSeat.current?.token);
   };
 
   const handleJoinLobby = (name: string) => {
-    socket.emit('joinLobby', { playerName: name });
+    requestJoin.current?.(name, 'BUND_RUNG', activeSeat.current?.token);
   };
 
   const handleAddBots = () => {
-    socket.emit('addBot', {});
+    sendGame(() => socket.emit('addBot', {}));
   };
 
   const handleStartToss = () => {
-    socket.emit('drawTossCard', { cardIndex: 0 }); // Trigger toss phase
+    sendGame(() => socket.emit('drawTossCard', { cardIndex: 0 })); // Trigger toss phase
   };
 
   const handleDrawTossCard = (cardIndex: number) => {
-    socket.emit('drawTossCard', { cardIndex });
+    sendGame(() => socket.emit('drawTossCard', { cardIndex }));
   };
 
   const handleDealerShuffle = () => {
-    socket.emit('dealerShuffle');
+    sendGame(() => socket.emit('dealerShuffle'));
   };
 
   const handleDealerOfferCut = () => {
-    socket.emit('dealerOfferCut');
+    sendGame(() => socket.emit('dealerOfferCut'));
   };
 
   const handlePerformCut = (cardIndex: number) => {
-    socket.emit('performCut', { cardIndex });
+    sendGame(() => socket.emit('performCut', { cardIndex }));
   };
 
   const handleDealerDistribute5Cards = () => {
-    socket.emit('dealerDistribute5Cards');
+    sendGame(() => socket.emit('dealerDistribute5Cards'));
   };
 
   const handleSubmitBid = (
@@ -145,22 +252,24 @@ export const App: React.FC = () => {
     cardIdOrSuit?: string,
     suit?: Suit
   ) => {
-    socket.emit('submitBid', { action, cardId: cardIdOrSuit, suit });
+    sendGame(() => socket.emit('submitBid', { action, cardId: cardIdOrSuit, suit }));
   };
 
   const handlePlayCard = (cardId: string) => {
-    sound.playCardPlace();
-    socket.emit('playCard', { cardId });
+    if (!canAct || !gameState.privateState.legalPlayableCardIds.includes(cardId)) return;
+    sendGame(() => socket.emit('playCard', { cardId }));
   };
 
   const handleRematchSameRoster = () => {
-    socket.emit('startNewMatch');
+    sendGame(() => socket.emit('startNewMatch'));
   };
 
   const activeDealer = publicState.players[publicState.dealerPlayerIndex];
 
   return (
     <div className="relative h-[100dvh] w-screen overflow-hidden bg-slate-950 text-slate-100 flex flex-col font-sans select-none">
+      {notices}
+      <fieldset disabled={!canAct} className="contents" onClickCapture={event => { if (!canAct) { event.preventDefault(); event.stopPropagation(); } }}>
       {/* Main Table Layout (Always in background / active during play) */}
       <TableLayout
         publicState={publicState}
@@ -169,26 +278,26 @@ export const App: React.FC = () => {
         onOpenScorecard={() => setShowScorecardModal(true)}
         onOpenTutorial={() => setShowTutorialModal(true)}
         onSelectOpenRungSuit={(suit) =>
-          socket.emit('selectOpenRungSuit', { suit })
+          sendGame(() => socket.emit('selectOpenRungSuit', { suit }))
         }
         onDeclareOpenRung={(suit, cardId, isFaceDown) =>
-          socket.emit('declareOpenRung', { suit, cardId, isFaceDown })
+          sendGame(() => socket.emit('declareOpenRung', { suit, cardId, isFaceDown }))
         }
         onDeclareBwinjiLead={(cardId, isFaceDown) =>
-          socket.emit('declareBwinjiLead', { cardId, isFaceDown })
+          sendGame(() => socket.emit('declareBwinjiLead', { cardId, isFaceDown }))
         }
         onToggleInspectPartnerCards={() =>
-          socket.emit('toggleInspectPartnerCards')
+          sendGame(() => socket.emit('toggleInspectPartnerCards'))
         }
         onRespondToFaceDownRung={(willPlay) =>
-          socket.emit('respondToFaceDownRung', { willPlay })
+          sendGame(() => socket.emit('respondToFaceDownRung', { willPlay }))
         }
-        onRequestTrumpReveal={() => socket.emit('requestTrumpReveal')}
-        onShowTrumpCard={() => socket.emit('showTrumpCard')}
-        onResumeAfterTrumpReveal={() => socket.emit('resumeAfterTrumpReveal')}
-        onToggleShowHand={() => socket.emit('toggleShowHand')}
-        onVoteSurrender={() => socket.emit('voteSurrender')}
-        onDistributeNextGame={() => socket.emit('dealerDistributeNextGame')}
+        onRequestTrumpReveal={() => sendGame(() => socket.emit('requestTrumpReveal'))}
+        onShowTrumpCard={() => sendGame(() => socket.emit('showTrumpCard'))}
+        onResumeAfterTrumpReveal={() => sendGame(() => socket.emit('resumeAfterTrumpReveal'))}
+        onToggleShowHand={() => sendGame(() => socket.emit('toggleShowHand'))}
+        onVoteSurrender={() => sendGame(() => socket.emit('voteSurrender'))}
+        onDistributeNextGame={() => sendGame(() => socket.emit('dealerDistributeNextGame'))}
         speakingPlayerIds={speakingPlayerIds}
         mutedPlayerIds={mutedPlayerIds}
         isMicMuted={isMicMuted}
@@ -196,11 +305,13 @@ export const App: React.FC = () => {
         onToggleMic={toggleMic}
         onToggleDeafen={toggleDeafen}
       />
+      </fieldset>
 
       {/* 0. Welcome & Game Selection Portal (Always available before joining or on Switch Game) */}
       {showWelcomePortal && (
         <WelcomePortal
-          initialPlayerName={localStorage.getItem('bund_rung_player_name') || ''}
+          initialPlayerName={activeSeat.current?.playerName || ''}
+          isJoining={isJoining}
           isMicMuted={isMicMuted}
           onToggleMic={toggleMic}
           onSelectGameAndJoin={handleWelcomeJoin}
@@ -211,9 +322,11 @@ export const App: React.FC = () => {
 
       {/* 1. Lobby Waiting Screen (Section 2.1 & 2.2) */}
       {(phase === 'WAITING_FOR_PLAYERS' || phase === 'TEAM_FORMATION') && !showWelcomePortal && (
+        <fieldset disabled={!canAct} className="contents">
         <LobbyView
           players={publicState.players}
           myPlayerId={myPlayerId}
+          isHost={gameState.session?.hostPlayerId === myPlayerId}
           gameType={publicState.gameType || 'BUND_RUNG'}
           teamNames={publicState.teamNames}
           isPostKhoti={publicState.isPostKhoti}
@@ -221,12 +334,12 @@ export const App: React.FC = () => {
           dealerPlayerIndex={publicState.dealerPlayerIndex}
           onJoinLobby={handleJoinLobby}
           onAddBots={handleAddBots}
-          onStartToss={() => socket.emit('startMatchToss')}
+          onStartToss={() => sendGame(() => socket.emit('startMatchToss'))}
           onSwapSeats={(player1Id, player2Id) =>
-            socket.emit('swapPlayerSeats', { player1Id, player2Id })
+            sendGame(() => socket.emit('swapPlayerSeats', { player1Id, player2Id }))
           }
           onUpdateTeamName={(team, name) =>
-            socket.emit('updateTeamName', { team, name })
+            sendGame(() => socket.emit('updateTeamName', { team, name }))
           }
           onOpenTutorial={() => setShowTutorialModal(true)}
           onChangeGame={() => setShowWelcomePortal(true)}
@@ -239,11 +352,12 @@ export const App: React.FC = () => {
           onToggleMic={toggleMic}
           onToggleDeafen={toggleDeafen}
         />
+        </fieldset>
       )}
 
       {/* Floating Persistent Voice Controls during Toss, Cut, Bidding, Scorecard & Game Over Modals */}
-      {phase !== 'TRICK_PLAYING' && phase !== 'WAITING_FOR_PLAYERS' && phase !== 'TEAM_FORMATION' && (
-        <div className="fixed top-3 right-3 z-60 flex items-center gap-1.5 bg-slate-900/95 border border-amber-500/50 rounded-xl p-1 shadow-2xl backdrop-blur-md">
+      {!showWelcomePortal && (!canAct || phase !== 'TRICK_PLAYING' && phase !== 'WAITING_FOR_PLAYERS' && phase !== 'TEAM_FORMATION') && (
+        <div data-table-utilities className="fixed top-3 right-3 z-[60] flex items-center gap-1.5 bg-slate-900/95 border border-amber-500/50 rounded-xl p-1 shadow-2xl backdrop-blur-md">
           <button
             onClick={() => {
               sound.playCardSlide();
@@ -290,6 +404,7 @@ export const App: React.FC = () => {
       )}
 
       {/* 2. Initial Toss Modal (Section 3.1) */}
+      <fieldset disabled={!canAct} className="contents">
       {(phase === 'INITIAL_TOSS' || phase === 'TOSS_TIE_BREAKER' || phase === 'TOSS_COMPLETE') && (
         <TossModal
           players={publicState.players}
@@ -304,7 +419,7 @@ export const App: React.FC = () => {
           isTieBreaker={phase === 'TOSS_TIE_BREAKER'}
           isTossComplete={phase === 'TOSS_COMPLETE'}
           onDrawCard={handleDrawTossCard}
-          onDistributeCards={() => socket.emit('dealerDistributeCards')}
+          onDistributeCards={() => sendGame(() => socket.emit('dealerDistributeCards'))}
           statusMessage={publicState.statusMessage}
         />
       )}
@@ -342,8 +457,10 @@ export const App: React.FC = () => {
           statusMessage={publicState.statusMessage}
         />
       )}
+      </fieldset>
 
       {/* 5. Scorecard Modal (Section 6.1 & 6.2) */}
+      <Suspense fallback={<div role="status" className="fixed inset-x-0 top-20 z-[90] text-center text-amber-200">Loading panel…</div>}>
       {showScorecardModal && activeDealer && (
         <ScorecardModal
           scorecard={publicState.scorecard}
@@ -362,14 +479,16 @@ export const App: React.FC = () => {
           score={publicState.scorecard.dealerScore}
           teamNames={publicState.teamNames}
           onRematchSameRoster={handleRematchSameRoster}
+          canRematch={canAct && gameState.session?.hostPlayerId === myPlayerId}
         />
       )}
 
       {/* 7. Interactive Game & UI Tutorial Modal */}
-      <TutorialModal
+      {showTutorialModal && <TutorialModal
         isOpen={showTutorialModal}
         onClose={() => setShowTutorialModal(false)}
-      />
+      />}
+      </Suspense>
     </div>
   );
 };

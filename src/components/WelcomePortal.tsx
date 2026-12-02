@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { sound } from '../utils/sound';
 import { GameRulesModal } from './GameRulesModal';
+import { browserStorage } from '../utils/clientSession';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 interface WelcomePortalProps {
   initialPlayerName?: string;
@@ -24,6 +26,7 @@ interface WelcomePortalProps {
   onSelectGameAndJoin: (playerName: string, gameType: GameType) => void;
   activePlayerCount?: number;
   micAudioLevel?: number;
+  isJoining?: boolean;
 }
 
 export const WelcomePortal: React.FC<WelcomePortalProps> = ({
@@ -33,10 +36,13 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
   onSelectGameAndJoin,
   activePlayerCount = 0,
   micAudioLevel = 0,
+  isJoining = false,
 }) => {
   const [name, setName] = useState<string>(() => {
-    return localStorage.getItem('bund_rung_player_name') || initialPlayerName || '';
+    try { return browserStorage()?.getItem('bund_rung_player_name') || initialPlayerName || ''; } catch { return initialPlayerName; }
   });
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialogRef);
   const [selectedRulesModal, setSelectedRulesModal] = useState<GameType | null>(null);
   const [errorNotice, setErrorNotice] = useState<string | null>(null);
 
@@ -49,19 +55,20 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
   };
 
   const handleStartGame = (gameType: GameType) => {
+    if (isJoining) return;
     if (!name.trim()) {
       sound.playCardSlide();
       setErrorNotice('Please enter your player name to begin.');
       return;
     }
     setErrorNotice(null);
-    localStorage.setItem('bund_rung_player_name', name.trim());
+    try { browserStorage()?.setItem('bund_rung_player_name', name.trim()); } catch { /* Joining still works without persistent browser storage. */ }
     sound.playTrumpReveal();
     onSelectGameAndJoin(name.trim(), gameType);
   };
 
   return (
-    <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-lg overflow-y-auto select-none">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Choose a game and join the table" aria-busy={isJoining} tabIndex={-1} className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-lg overflow-y-auto select-none">
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -101,6 +108,8 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
             </label>
             <input
               type="text"
+              aria-label="Your player name"
+              disabled={isJoining}
               value={name}
               onChange={(e) => {
                 setName(e.target.value);
@@ -217,11 +226,12 @@ export const WelcomePortal: React.FC<WelcomePortalProps> = ({
               <div className="space-y-2 pt-2 border-t border-slate-800/80">
                 <button
                   type="button"
+                  disabled={isJoining}
                   onClick={() => handleStartGame('BUND_RUNG')}
                   className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-cinzel font-black text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer transition transform active:scale-95"
                 >
                   <Play className="w-4 h-4 fill-current" />
-                  <span>Enter Table</span>
+                  <span>{isJoining ? 'Joining…' : 'Enter Table'}</span>
                 </button>
 
                 <button

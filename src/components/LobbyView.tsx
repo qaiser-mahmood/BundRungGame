@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Player, TeamId, GameType } from '../../shared/types';
 import {
@@ -21,6 +21,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { sound } from '../utils/sound';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 interface LobbyViewProps {
   players: Player[];
@@ -45,6 +46,7 @@ interface LobbyViewProps {
   micAudioLevel?: number;
   onToggleMic?: () => void;
   onToggleDeafen?: () => void;
+  isHost?: boolean;
 }
 
 export const LobbyView: React.FC<LobbyViewProps> = ({
@@ -70,7 +72,10 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
   micAudioLevel = 0,
   onToggleMic,
   onToggleDeafen,
+  isHost = false,
 }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialogRef);
   const [nameInput, setNameInput] = useState('');
   const [copied, setCopied] = useState(false);
   const [selectedForSwap, setSelectedForSwap] = useState<string | null>(null);
@@ -110,7 +115,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
   };
 
   const handlePlayerSlotClick = (clickedPlayerId: string) => {
-    if (!isFull) return;
+    if (!isFull || !isHost) return;
 
     if (!selectedForSwap) {
       setSelectedForSwap(clickedPlayerId);
@@ -126,7 +131,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Table lobby" tabIndex={-1} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -295,7 +300,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                 <UserCheck className="w-4 h-4 text-emerald-400" /> Team Formation (2 vs 2)
               </span>
               <span className="text-[11px] font-normal text-slate-400">
-                💡 Click any player to swap their team/seat
+                {isHost ? 'Click a player to swap team/seat' : 'The host manages seats and starts the match'}
               </span>
             </div>
 
@@ -313,7 +318,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                     <form
                       onSubmit={(e) => {
                         e.preventDefault();
-                        if (team1NameInput.trim()) {
+                        if (isHost && team1NameInput.trim()) {
                           onUpdateTeamName?.('TEAM_1', team1NameInput.trim());
                         }
                         setEditingTeam1(false);
@@ -356,6 +361,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                         }}
                         className="p-1 hover:bg-blue-900/40 rounded text-blue-400/70 hover:text-blue-300 transition cursor-pointer"
                         title="Edit Team Name"
+                        disabled={!isHost}
                       >
                         <Pencil className="w-3 h-3" />
                       </button>
@@ -376,10 +382,14 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                       const isMuted = mutedPlayerIds?.has(p.id) || (isMe && isMicMuted);
 
                       return (
-                        <div
+                        <button
+                          type="button"
+                          disabled={!isHost}
+                          aria-label={`Swap seat for ${p.name}`}
+                          aria-pressed={isSelected}
                           key={p.id}
                           onClick={() => handlePlayerSlotClick(p.id)}
-                          className={`p-2.5 rounded-lg border flex items-center justify-between cursor-pointer transition-all ${
+                          className={`w-full text-left p-2.5 rounded-lg border flex items-center justify-between cursor-pointer transition-all ${
                             isSpeaking
                               ? 'bg-emerald-950/60 border-emerald-400 ring-4 ring-emerald-400 shadow-[0_0_20px_rgba(52,211,153,0.8)] animate-pulse'
                               : isSelected
@@ -419,7 +429,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                             <ArrowRightLeft className="w-3 h-3" />
                             <span>Swap</span>
                           </div>
-                        </div>
+                        </button>
                       );
                     })}
                 </div>
@@ -432,7 +442,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                     <form
                       onSubmit={(e) => {
                         e.preventDefault();
-                        if (team2NameInput.trim()) {
+                        if (isHost && team2NameInput.trim()) {
                           onUpdateTeamName?.('TEAM_2', team2NameInput.trim());
                         }
                         setEditingTeam2(false);
@@ -475,6 +485,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                         }}
                         className="p-1 hover:bg-rose-900/40 rounded text-rose-400/70 hover:text-rose-300 transition cursor-pointer"
                         title="Edit Team Name"
+                        disabled={!isHost}
                       >
                         <Pencil className="w-3 h-3" />
                       </button>
@@ -495,10 +506,14 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                       const isMuted = mutedPlayerIds?.has(p.id) || (isMe && isMicMuted);
 
                       return (
-                        <div
+                        <button
+                          type="button"
+                          disabled={!isHost}
+                          aria-label={`Swap seat for ${p.name}`}
+                          aria-pressed={isSelected}
                           key={p.id}
                           onClick={() => handlePlayerSlotClick(p.id)}
-                          className={`p-2.5 rounded-lg border flex items-center justify-between cursor-pointer transition-all ${
+                          className={`w-full text-left p-2.5 rounded-lg border flex items-center justify-between cursor-pointer transition-all ${
                             isSpeaking
                               ? 'bg-emerald-950/60 border-emerald-400 ring-4 ring-emerald-400 shadow-[0_0_20px_rgba(52,211,153,0.8)] animate-pulse'
                               : isSelected
@@ -538,7 +553,7 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
                             <ArrowRightLeft className="w-3 h-3" />
                             <span>Swap</span>
                           </div>
-                        </div>
+                        </button>
                       );
                     })}
                 </div>
@@ -601,6 +616,8 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
         <div className="flex flex-col sm:flex-row gap-3 justify-end pt-2 border-t border-slate-800">
           {!isFull && (
             <button
+              disabled={!isHost}
+              title={isHost ? 'Fill empty seats with bots' : 'Only the host can add bots'}
               onClick={() => {
                 sound.playCardSlide();
                 onAddBots();
@@ -628,6 +645,8 @@ export const LobbyView: React.FC<LobbyViewProps> = ({
               )}
 
               <motion.button
+                disabled={!isHost}
+                title={isHost ? 'Start the match' : 'Waiting for the host to start'}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => {

@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { motion } from 'framer-motion';
 import { GameType } from '../../shared/types';
 import { X, BookOpen, Crown, ShieldAlert, Sparkles, Trophy } from 'lucide-react';
@@ -17,6 +18,9 @@ export const GameRulesModal: React.FC<GameRulesModalProps> = ({
   onClose,
   onPlayBundRung,
 }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialogRef, isOpen, onClose);
+
   if (!isOpen) return null;
 
   const content = {
@@ -131,7 +135,7 @@ export const GameRulesModal: React.FC<GameRulesModalProps> = ({
   }[gameType];
 
   return (
-    <div className="fixed inset-0 z-70 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Game rules" tabIndex={-1} className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}

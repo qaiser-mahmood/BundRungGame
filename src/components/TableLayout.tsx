@@ -35,6 +35,8 @@ import {
   Clock,
 } from 'lucide-react';
 import { sound } from '../utils/sound';
+import { HandCard } from './HandCard';
+import type { HandActionContext } from '../utils/clientSession';
 
 interface TableLayoutProps {
   publicState: PublicGameState;
@@ -206,6 +208,19 @@ export const TableLayout: React.FC<TableLayoutProps> = ({
   const isAttackingTeam = faceDownCaller && myPlayer.team === faceDownCaller.team;
 
   const selectedLeadCard = myHand.find((c) => c.id === selectedLeadCardId);
+  const handContext: HandActionContext = {
+    isMyTurn,
+    paused: phase !== 'TRICK_PLAYING' || faceDownLeadPending || isRungRevealPaused || isTrumpRevealPending,
+    selectingLead: (Boolean(selectedOpenRungSuit) && Boolean(canAnnounceOpenRung)) || isBwinjiCallerLead,
+    legalCardIds: legalPlayableCardIds,
+  };
+  const renderHandCard = (card: Card) => <HandCard key={card.id} card={card} context={handContext}
+    selected={selectedLeadCardId === card.id} onSelect={setSelectedLeadCardId} onPlay={onPlayCard} />;
+  const mobileHandRows = myHand.length > 6
+    ? [myHand.slice(0, Math.ceil(myHand.length / 2)), myHand.slice(Math.ceil(myHand.length / 2))]
+    : [myHand];
+  const canPlayLockedCard = Boolean(myTrumpCard && isMyTrumpCardPlayable && !handContext.selectingLead &&
+    handContext.isMyTurn && !handContext.paused && legalPlayableCardIds.includes(myTrumpCard.id));
 
   // Group partner hand by suit for clear, un-jumbled inspection
   const groupedPartnerHand: Record<Suit, Card[]> = {
@@ -517,6 +532,7 @@ export const TableLayout: React.FC<TableLayoutProps> = ({
               }}
               className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-500/40 rounded-lg text-[10px] sm:text-xs transition font-semibold cursor-pointer shadow-sm flex-shrink-0"
               title="Open Interactive Game & UI Tutorial"
+              aria-label="Open game tutorial"
             >
               <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
               <span className="hidden sm:inline">Tutorial</span>
@@ -1468,177 +1484,16 @@ export const TableLayout: React.FC<TableLayoutProps> = ({
             </div>
           )}
 
-          {/* Interactive Hand Cards + Dedicated Separate Rung Slot */}
+          {/* Every layout uses the same legal hand action and keyboard-accessible card. */}
           <div className="flex items-start justify-center gap-1.5 sm:gap-3 max-w-full">
-
-            {/* Mobile 2-Row Layout for Hand Cards (< sm screens) */}
             <div className="flex sm:hidden flex-col items-center gap-1 max-w-full overflow-x-auto py-0.5">
-              {myHand.length > 6 ? (
-                <>
-                  <div className="flex justify-center -space-x-2 px-1">
-                    {myHand.slice(0, Math.ceil(myHand.length / 2)).map((card) => {
-                      const isSelectingLead = (Boolean(selectedOpenRungSuit) && canAnnounceOpenRung) || isBwinjiCallerLead;
-                      const isSelectedForLead = selectedLeadCardId === card.id;
-                      const isPlayable =
-                        !isSelectingLead &&
-                        !faceDownLeadPending &&
-                        !isRungRevealPaused &&
-                        currentTurnPlayerId === myPlayerId &&
-                        legalPlayableCardIds.includes(card.id);
-
-                      return (
-                        <div
-                          key={card.id}
-                          className={`relative transition-all duration-200 hover:z-30 ${isSelectedForLead
-                              ? 'scale-108 -translate-y-1.5 ring-2 ring-amber-400 rounded-md z-10 shadow-glow-gold'
-                              : isSelectingLead
-                                ? 'hover:scale-104 hover:-translate-y-1 cursor-pointer'
-                                : ''
-                            }`}
-                        >
-                          <PlayingCard
-                            card={card}
-                            isPlayable={isPlayable || isSelectingLead}
-                            isSelected={isSelectedForLead}
-                            onClick={() => {
-                              if (isSelectingLead) {
-                                sound.playCardSlide();
-                                setSelectedLeadCardId(card.id);
-                              } else if (isMyTurn && !faceDownLeadPending && !isRungRevealPaused) {
-                                onPlayCard(card.id);
-                              }
-                            }}
-                            size="sm"
-                          />
-                        </div>
-                      );
-                    })}
-                  </div>
-                  <div className="flex justify-center -space-x-2 px-1">
-                    {myHand.slice(Math.ceil(myHand.length / 2)).map((card) => {
-                      const isSelectingLead = (Boolean(selectedOpenRungSuit) && canAnnounceOpenRung) || isBwinjiCallerLead;
-                      const isSelectedForLead = selectedLeadCardId === card.id;
-                      const isPlayable =
-                        !isSelectingLead &&
-                        !faceDownLeadPending &&
-                        !isRungRevealPaused &&
-                        currentTurnPlayerId === myPlayerId &&
-                        legalPlayableCardIds.includes(card.id);
-
-                      return (
-                        <div
-                          key={card.id}
-                          className={`relative transition-all duration-200 hover:z-30 ${isSelectedForLead
-                              ? 'scale-108 -translate-y-1.5 ring-2 ring-amber-400 rounded-md z-10 shadow-glow-gold'
-                              : isSelectingLead
-                                ? 'hover:scale-104 hover:-translate-y-1 cursor-pointer'
-                                : ''
-                            }`}
-                        >
-                          <PlayingCard
-                            card={card}
-                            isPlayable={isPlayable || isSelectingLead}
-                            isSelected={isSelectedForLead}
-                            onClick={() => {
-                              if (isSelectingLead) {
-                                sound.playCardSlide();
-                                setSelectedLeadCardId(card.id);
-                              } else if (isMyTurn && !faceDownLeadPending && !isRungRevealPaused) {
-                                onPlayCard(card.id);
-                              }
-                            }}
-                            size="sm"
-                          />
-                        </div>
-                      );
-                    })}
-                  </div>
-                </>
-              ) : (
-                <div className="flex justify-center -space-x-2 px-1">
-                  {myHand.map((card) => {
-                    const isSelectingLead = (Boolean(selectedOpenRungSuit) && canAnnounceOpenRung) || isBwinjiCallerLead;
-                    const isSelectedForLead = selectedLeadCardId === card.id;
-                    const isPlayable =
-                      !isSelectingLead &&
-                      !faceDownLeadPending &&
-                      !isRungRevealPaused &&
-                      currentTurnPlayerId === myPlayerId &&
-                      legalPlayableCardIds.includes(card.id);
-
-                    return (
-                      <div
-                        key={card.id}
-                        className={`relative transition-all duration-200 hover:z-30 ${isSelectedForLead
-                            ? 'scale-108 -translate-y-1.5 ring-2 ring-amber-400 rounded-md z-10 shadow-glow-gold'
-                            : isSelectingLead
-                              ? 'hover:scale-104 hover:-translate-y-1 cursor-pointer'
-                              : ''
-                          }`}
-                      >
-                        <PlayingCard
-                          card={card}
-                          isPlayable={isPlayable || isSelectingLead}
-                          isSelected={isSelectedForLead}
-                          onClick={() => {
-                            if (isSelectingLead) {
-                              sound.playCardSlide();
-                              setSelectedLeadCardId(card.id);
-                            } else if (isMyTurn && !faceDownLeadPending && !isRungRevealPaused) {
-                              onPlayCard(card.id);
-                            }
-                          }}
-                          size="sm"
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
+              {mobileHandRows.map((row, index) => (
+                <div key={index} className="flex justify-center -space-x-2 px-1">{row.map(renderHandCard)}</div>
+              ))}
             </div>
-
-            {/* Desktop Single-Row Layout for Hand Cards (>= sm screens) */}
-            <div
-              className="hidden sm:flex justify-center -space-x-3.5 sm:-space-x-5 px-1 sm:px-3 overflow-x-auto max-w-full overflow-y-visible"
-              style={{ paddingTop: '16px', paddingBottom: '12px', minHeight: '110px' }}
-            >
-              {myHand.map((card) => {
-                const isSelectingLead = (Boolean(selectedOpenRungSuit) && canAnnounceOpenRung) || isBwinjiCallerLead;
-                const isSelectedForLead = selectedLeadCardId === card.id;
-                const isPlayable =
-                  !isSelectingLead &&
-                  !faceDownLeadPending &&
-                  !isRungRevealPaused &&
-                  currentTurnPlayerId === myPlayerId &&
-                  legalPlayableCardIds.includes(card.id);
-
-                return (
-                  <div
-                    key={card.id}
-                    className={`relative transition-all duration-200 hover:z-30 ${isSelectedForLead
-                        ? 'scale-108 -translate-y-2 ring-2 ring-amber-400 rounded-md z-10 shadow-glow-gold'
-                        : isSelectingLead
-                          ? 'hover:scale-104 hover:-translate-y-1 cursor-pointer'
-                          : ''
-                      }`}
-                  >
-                    <PlayingCard
-                      card={card}
-                      isPlayable={isPlayable || isSelectingLead}
-                      isSelected={isSelectedForLead}
-                      onClick={() => {
-                        if (isSelectingLead) {
-                          sound.playCardSlide();
-                          setSelectedLeadCardId(card.id);
-                        } else if (isMyTurn && !faceDownLeadPending && !isRungRevealPaused) {
-                          onPlayCard(card.id);
-                        }
-                      }}
-                      size="sm"
-                    />
-                  </div>
-                );
-              })}
+            <div className="hidden sm:flex justify-center -space-x-3.5 sm:-space-x-5 px-1 sm:px-3 overflow-x-auto max-w-full overflow-y-visible"
+              style={{ paddingTop: '16px', paddingBottom: '12px', minHeight: '110px' }}>
+              {myHand.map(renderHandCard)}
             </div>
 
             {/* Separate Dedicated Rung Card Slot */}
@@ -1651,13 +1506,11 @@ export const TableLayout: React.FC<TableLayoutProps> = ({
                   <div className="transition-transform duration-200">
                     <PlayingCard
                       card={myTrumpCard}
+                      interactive
                       faceDown={false}
-                      isPlayable={!faceDownLeadPending && !isRungRevealPaused && (!selectedOpenRungSuit || !canAnnounceOpenRung) && !isBwinjiCallerLead && isMyTrumpCardPlayable}
-                      onClick={() => {
-                        if (!faceDownLeadPending && !isRungRevealPaused && (!selectedOpenRungSuit || !canAnnounceOpenRung) && !isBwinjiCallerLead && isMyTrumpCardPlayable) {
-                          onPlayCard(myTrumpCard.id);
-                        }
-                      }}
+                      isPlayable={canPlayLockedCard}
+                      disabled={!canPlayLockedCard}
+                      onClick={canPlayLockedCard ? () => onPlayCard(myTrumpCard.id) : undefined}
                       size="sm"
                     />
                   </div>

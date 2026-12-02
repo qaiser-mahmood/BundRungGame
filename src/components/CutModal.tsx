@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Player } from '../../shared/types';
 import { PlayingCard } from './PlayingCard';
@@ -34,6 +35,9 @@ export const CutModal: React.FC<CutModalProps> = ({
   onDistribute5Cards,
   statusMessage,
 }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialogRef, true);
+
   const [selectedCutIndex, setSelectedCutIndex] = useState<number | null>(null);
   const [isSwapping, setIsSwapping] = useState(false);
 
@@ -59,7 +63,7 @@ export const CutModal: React.FC<CutModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-black/35 pointer-events-auto overflow-y-auto">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Shuffle and cut the deck" tabIndex={-1} className="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-black/35 pointer-events-auto overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -188,8 +192,11 @@ export const CutModal: React.FC<CutModalProps> = ({
                   const isCutPoint = selectedCutIndex === cardActualIndex;
 
                   return (
-                    <motion.div
+                    <motion.button
                       key={idx}
+                      type="button"
+                      disabled={!isCutPlayer || isSwapping}
+                      aria-label={`Cut deck at card ${cardActualIndex + 1}`}
                       whileHover={isCutPlayer && !isSwapping ? { y: -16, scale: 1.15 } : {}}
                       onClick={() => handleCardClick(cardActualIndex)}
                       className={`relative ${isCutPlayer ? 'cursor-pointer' : 'cursor-not-allowed'}`}
@@ -199,7 +206,7 @@ export const CutModal: React.FC<CutModalProps> = ({
                         size="md"
                         className={isCutPoint ? 'ring-4 ring-emerald-400 -translate-y-4' : ''}
                       />
-                    </motion.div>
+                    </motion.button>
                   );
                 })}
               </div>

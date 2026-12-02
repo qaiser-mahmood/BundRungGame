@@ -11,6 +11,7 @@ interface GameOverModalProps {
   score?: number;
   teamNames?: { TEAM_1: string; TEAM_2: string };
   onRematchSameRoster: () => void;
+  canRematch?: boolean;
 }
 
 export const GameOverModal: React.FC<GameOverModalProps> = ({
@@ -19,6 +20,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
   score,
   teamNames,
   onRematchSameRoster,
+  canRematch = false,
 }) => {
   const [isMinimized, setIsMinimized] = useState(false);
 
@@ -86,9 +88,10 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
 
             <button
               onClick={onRematchSameRoster}
+              disabled={!canRematch}
               className="w-full py-1.5 sm:py-2 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-cinzel font-black text-xs sm:text-sm rounded-xl transition shadow-glow-gold flex items-center justify-center gap-2 cursor-pointer"
             >
-              <RefreshCw className="w-4 h-4" /> Start New Game
+              <RefreshCw className="w-4 h-4" /> {canRematch ? 'Start New Game' : 'Waiting for the host'}
             </button>
           </>
         )}

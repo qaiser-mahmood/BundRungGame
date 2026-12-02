@@ -13,6 +13,8 @@ interface PlayingCardProps {
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'toss';
   style?: React.CSSProperties;
   badge?: string;
+  disabled?: boolean;
+  interactive?: boolean;
 }
 
 export const SuitIcon: React.FC<{ suit: Suit; className?: string }> = ({
@@ -69,12 +71,14 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
   card,
   faceDown = false,
   isPlayable = false,
-  isSelected = false,
+  isSelected,
   onClick,
   className = '',
   size = 'md',
   style,
   badge,
+  disabled = false,
+  interactive = false,
 }) => {
   // Standard Authentic Card Aspect Ratio: 5 / 7 (width : height)
   const sizeClasses = {
@@ -102,24 +106,32 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
   };
 
   const handleClick = () => {
-    if (onClick) {
+    if (onClick && !disabled) {
       sound.playCardPlace();
       onClick();
     }
   };
 
-  const isClickable = Boolean(onClick) || isPlayable || className.includes('cursor-pointer');
+  const isClickable = Boolean(onClick) && !disabled;
+  const isInteractive = interactive || Boolean(onClick);
+  const CardSurface = isInteractive ? motion.button : motion.div;
+  const accessibleName = faceDown || !card ? 'Face-down card' : `${card.rank} of ${card.suit.toLowerCase()}`;
 
   if (faceDown || !card) {
     return (
-      <motion.div
-        whileHover={onClick ? { scale: 1.05, y: -2 } : {}}
-        whileTap={onClick ? { scale: 0.96 } : {}}
+      <CardSurface
+        type={isInteractive ? 'button' : undefined}
+        role={isInteractive ? undefined : 'img'}
+        disabled={isInteractive ? !isClickable : undefined}
+        aria-label={`${accessibleName}${badge ? `, ${badge}` : ''}`}
+        aria-pressed={isInteractive ? isSelected : undefined}
+        whileHover={isClickable ? { scale: 1.05, y: -2 } : {}}
+        whileTap={isClickable ? { scale: 0.96 } : {}}
         onClick={handleClick}
         style={style}
         className={`relative flex-shrink-0 flex items-center justify-center border border-amber-900/60 bg-gradient-to-br from-red-950 via-red-900 to-amber-950 shadow-card ${
           isClickable ? 'cursor-pointer' : 'cursor-default'
-        } ${sizeClasses[size]} ${className}`}
+        } ${sizeClasses[size]} focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-400 ${className}`}
       >
         {/* Royal card back pattern */}
         <div className="absolute inset-1 border border-amber-500/30 rounded flex flex-col items-center justify-center overflow-hidden pointer-events-none">
@@ -133,14 +145,19 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
             {badge}
           </span>
         )}
-      </motion.div>
+      </CardSurface>
     );
   }
 
   const color = suitColors[card.suit];
 
   return (
-    <motion.div
+    <CardSurface
+      type={isInteractive ? 'button' : undefined}
+      role={isInteractive ? undefined : 'img'}
+      disabled={isInteractive ? !isClickable : undefined}
+      aria-label={`${accessibleName}${badge ? `, ${badge}` : ''}`}
+      aria-pressed={isInteractive ? isSelected : undefined}
       whileHover={isPlayable ? { scale: 1.04, y: -4 } : isClickable ? { scale: 1.02, y: -2 } : {}}
       whileTap={isPlayable || isClickable ? { scale: 0.98 } : {}}
       onClick={handleClick}
@@ -151,7 +168,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
           : isClickable
           ? 'cursor-pointer'
           : 'cursor-default'
-      } ${isSelected ? 'ring-4 ring-emerald-400 -translate-y-3' : ''} ${sizeClasses[size]} ${className}`}
+      } ${isSelected ? 'ring-4 ring-emerald-400 -translate-y-3' : ''} ${sizeClasses[size]} focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-sky-400 ${className}`}
     >
       {/* Top Left Corner */}
       <div className="flex flex-col items-center leading-none">
@@ -187,7 +204,7 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
           {badge}
         </span>
       )}
-    </motion.div>
+    </CardSurface>
   );
 };
 
