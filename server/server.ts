@@ -51,7 +51,7 @@ export function createGameServer(options:GameServerOptions={}) {
  const send=(socketId:string,room:GameRoom,playerId='')=>io.to(socketId).emit('gameStateUpdated',{...room.engine.getClientGameState(playerId),session:metadata(room)});
  const warn=(room:GameRoom,message:string)=>{for(const socketId of Object.keys(room.socketMap))io.to(socketId).emit('notification',{message,type:'warning'});};
  const snapshots=():SavedRoom[]=>[...rooms.values()].map(room=>({id:room.id,hostPlayerId:room.hostPlayerId,revision:room.revision,updatedAt:room.updatedAt,engine:room.engine.exportSnapshot(),sessions:[...room.sessions.values()]}));
- const persist=()=>{try{store.save(snapshots());persistenceError=null;}catch{persistenceError='Room persistence is unavailable.';console.error(JSON.stringify({component:'room-store',reason:'SNAPSHOT_WRITE_FAILED'}));}};
+ const persist=()=>{if(!store.path)return;try{store.save(snapshots());persistenceError=null;}catch{persistenceError='Room persistence is unavailable.';console.error(JSON.stringify({component:'room-store',reason:'SNAPSHOT_WRITE_FAILED'}));}};
  const cancelBot=(room:GameRoom)=>{room.epoch++;if(room.botTimer){clearTimeout(room.botTimer);room.botTimer=null;}};
  const paused=(room:GameRoom)=>room.engine.getPlayers().some(p=>!p.isBot&&!p.isConnected);
  function scheduleBot(room:GameRoom) {
