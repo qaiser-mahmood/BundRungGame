@@ -1,0 +1,35 @@
+name: Verify game and training pipeline
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements-v3.txt
+      - run: npm ci
+      - run: python -m pip install -r scripts/requirements-v3.txt
+      - run: npm run check
+      - run: npm run test:python
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Exercise actual dataset generation, CPU training and export parity
+        run: |
+          node --import tsx scripts/v3-partnership-data.ts --seed 78000000 --deals 3,3,3 --teacher weak8 --output server/ai/models/experiments/v3/ci-data
+          npm run v3:partnership:train -- --dataset server/ai/models/experiments/v3/ci-data --output server/ai/models/experiments/v3/ci-model --epochs 2 --batch 32 --patience 2

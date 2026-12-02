@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev:server": "tsx watch server/server.ts",
     "dev:client": "vite",
@@ -10,6 +13,10 @@
     "build": "tsc && vite build",
     "start": "tsx server/server.ts",
     "test": "vitest run",
+    "test:python": "node scripts/python-runtime.mjs scripts/test_v3_mlp.py",
+    "test:e2e": "playwright test",
+    "typecheck:e2e": "tsc --noEmit -p tsconfig.e2e.json",
+    "check": "npm run typecheck:ai && npm run typecheck:e2e && npm test && npm run build",
     "train:ai": "node --import tsx scripts/train_ai.ts",
     "train:imitate": "node --import tsx scripts/train_expert_imitation.ts",
     "benchmark:ai": "node --import tsx scripts/ai-benchmark.ts",
@@ -28,8 +35,9 @@
     "v3:train": "node --import tsx scripts/v3-train-baseline.ts",
     "v3:train:teacher": "node --import tsx scripts/v3-first-training.ts",
     "v3:partnership:data": "node --import tsx scripts/v3-partnership-data.ts",
-    "v3:partnership:train": "python scripts/v3_train_mlp.py",
+    "v3:partnership:train": "node scripts/python-runtime.mjs scripts/v3_train_mlp.py",
     "v3:partnership:games": "node --import tsx scripts/v3-partnership-games.ts",
+    "v3:teacher:study": "node --import tsx scripts/v3-partnership-teacher-study.ts",
     "validate:expert-knowledge": "node --import tsx scripts/validate-expert-knowledge.ts",
     "expert:review": "node --import tsx scripts/expert-evaluation.ts"
   },
@@ -44,9 +52,11 @@
     "react-dom": "^19.0.0",
     "socket.io": "^4.8.1",
     "socket.io-client": "^4.8.1",
-    "tailwind-merge": "^3.0.2"
+    "tailwind-merge": "^3.0.2",
+    "tsx": "^4.19.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@types/canvas-confetti": "^1.9.0",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
@@ -58,7 +68,6 @@
     "concurrently": "^9.1.2",
     "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17",
-    "tsx": "^4.19.3",
     "typescript": "^5.8.2",
     "vite": "^6.2.0",
     "vitest": "^3.0.7"

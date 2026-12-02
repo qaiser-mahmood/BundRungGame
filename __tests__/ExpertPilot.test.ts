@@ -12,7 +12,7 @@ import {verifyReplay,writeBundle} from '../scripts/v3-expert-data';
 import {evaluationCLI} from '../scripts/expert-evaluation';
 import {publicWinningPlay} from '../server/ai/v3/evaluation/Coverage';
 let bundle:EvaluationBundle,root:string;
-beforeAll(async()=>{root=mkdtempSync(join(tmpdir(),'expert-pilot-'));bundle=await prepareEvaluation({seed:3100000,trainDeals:15,validationDeals:15,holdoutDeals:15,positionsPerDeal:52,calling:'mixed',observationVersion:2,targeted:true,sourceCommit:'0'.repeat(40)});},15000);
+beforeAll(async()=>{root=mkdtempSync(join(tmpdir(),'expert-pilot-'));bundle=await prepareEvaluation({seed:3100000,trainDeals:15,validationDeals:15,holdoutDeals:15,positionsPerDeal:52,calling:'mixed',observationVersion:2,targeted:true,sourceCommit:'0'.repeat(40)});});
 afterAll(()=>rmSync(root,{recursive:true,force:true}));
 function store(){return new ReviewStore(mkdtempSync(join(root,'store-')),bundle,['EK-C1']);}
 function reseal(b:EvaluationBundle){const {hash,...base}=b;b.hash=digest(base);return b;}

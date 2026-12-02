@@ -6,12 +6,14 @@ import {decideV2,v2Stats} from '../server/ai/v2/strategy/DecisionController';
 import {seededRandom,withRandom} from './ai-benchmark';
 import {initialDealKey} from '../server/ai/v3/data/Corpus';
 import {observePlayerDecision,vectorize,legalMask} from '../server/ai/v3/data/Observation';
+import {observeContextDecision,vectorizeContext} from '../server/ai/v3/data/ObservationContext';
 import {indexOf} from '../server/ai/v2/simulation/CompactState';
 import type {Card,PublicGameState,PrivatePlayerState} from '../shared/types';
 import type {Split} from '../server/ai/v3/data/Corpus';
 export type Teacher='weak8'|'selective32'|'selective64';
 export const MODES=['CLOSE_TRUMP','OPEN_TRUMP','BWINJI'] as const;
-export const GENERATOR_VERSION='partnership-synthetic/v1';
+export const LEGACY_GENERATOR_VERSION='partnership-synthetic/v1';
+export const GENERATOR_VERSION='partnership-synthetic/v2';
 export function setupExperiment(seed:number){
  return withRandom(seededRandom(seed),()=>{
   const random=seededRandom(seed^0xb1d),engine=new BundRungEngine();for(let i=0;i<4;i++)engine.addPlayer(`p${i}`,`Seat ${i}`,true);
@@ -56,14 +58,14 @@ export interface PartnershipRow {
  deal:string;split:Split;seed:number;x:number[];mask:number[];label:number;visits:number[];caller:boolean;revealed:boolean;mode:string;position:number;trick:number;
  partnerWinning:boolean;overtakes:number[];trumpCards:number[];trumpKnown:boolean;handHigh:number;ownSuitCounts:number[];iterations:number;particles:number;difficult:boolean;
 }
-export function collectDeal(seed:number,split:Split,teacher:Teacher){
+export function collectDeal(seed:number,split:Split,teacher:Teacher,context=false){
  const engine=setupExperiment(seed),deal=initialDealKey(engine),rows:PartnershipRow[]=[],random=seededRandom(seed^0x7eac4);
  withRandom(random,()=>{
   for(let step=0;step<200&&engine.getPhase()==='TRICK_PLAYING';step++){
    if(advanceForced(engine))continue;
    const s=engine.getPublicState(),id=s.currentTurnPlayerId!,p=engine.getPrivateState(id),legal=engine.getLegalCardsForPlayer(id),o=observePlayerDecision(s,p),tags=publicTags(s,p,legal),t=teacherCard(s,p,legal,random,teacher),visits=new Array(52).fill(0);
    for(const r of t.root)visits[indexOf(r.cardId)]=r.visits;
-   rows.push({deal,split,seed,x:vectorize(o),mask:legalMask(o),label:indexOf(t.card.id),visits,caller:o.caller===0,revealed:o.trumpRevealed,mode:o.mode,position:o.currentLength,trick:o.currentTrick,...tags,iterations:t.iterations,particles:t.particles,difficult:t.difficult});
+   rows.push({deal,split,seed,x:context?vectorizeContext(observeContextDecision(s,p)):vectorize(o),mask:legalMask(o),label:indexOf(t.card.id),visits,caller:o.caller===0,revealed:o.trumpRevealed,mode:o.mode,position:o.currentLength,trick:o.currentTrick,...tags,iterations:t.iterations,particles:t.particles,difficult:t.difficult});
    engine.playCard(id,t.card.id);
   }
  });

@@ -1,0 +1,1634 @@
+{
+  "schema": "bundrung-v3-teacher-diagnostic-summary/v1",
+  "seed": 24012000,
+  "deals": 6,
+  "positions": 3,
+  "repeats": 4,
+  "pairs": 6,
+  "source": {
+    "commit": "f150f2cd9135c7031f65c8f350a032bdbaf73ccf",
+    "sourceTreeHash": "148ee14006d7f5894cb16161a0945b5654a4c65506836fa80267c184ed460ce8",
+    "dirtySourceHash": "cbdc5ccd655183d58fac1997b44222a9ffbb54f3e0ff1b5e6fa56776036e1a95",
+    "files": [
+      {
+        "path": "scripts/ai-benchmark.ts",
+        "hash": "89cdb12fa17944597295615326fa921c07d570f221f782495e01a9c69e89ffb8"
+      },
+      {
+        "path": "scripts/v3-partnership-common.ts",
+        "hash": "958d8da34442df14dbe97db6c9cbbd8a1049f7b0f1edd494b8c45c2768a015e8"
+      },
+      {
+        "path": "scripts/v3-partnership-data.ts",
+        "hash": "88c372786085517a11020d1395c21467d91883a3a33cad12d60e40bad532127b"
+      },
+      {
+        "path": "server/ai/BotPlayer.ts",
+        "hash": "ac9a6d0a0f6957600e2b9c1aca3e3fdc6619a9c51e40cb6270084d58d2945843"
+      },
+      {
+        "path": "server/ai/DecisionPolicy.ts",
+        "hash": "2fc66a62fa0f5756960893b3f4d7047ff2459514a0c1ceab2eb0f9a03acafd12"
+      },
+      {
+        "path": "server/ai/neural/FeatureSchema.ts",
+        "hash": "ba8419ba01429383ae8a01b8f7b50c6326095768ea5ae76bb665280433eb50ba"
+      },
+      {
+        "path": "server/ai/neural/LiveLearningEngine.ts",
+        "hash": "011a73d9701a226eef177aa264f5a7282dac4ef1c62ad69087d08e832743ab6a"
+      },
+      {
+        "path": "server/ai/neural/ModelManager.ts",
+        "hash": "854958561ccf3d21485f9a99c88ddee6f7e767de5201631556287f6f0cee038c"
+      },
+      {
+        "path": "server/ai/neural/NeuralNetwork.ts",
+        "hash": "5e3f1ed79c9690356e244035e53518aeb1e0036755e1655475ad401a520e61de"
+      },
+      {
+        "path": "server/ai/neural/ReinforcementLearner.ts",
+        "hash": "5ac2df0ca32b434537c42816834513edd52846382377c98cb20c5c2f245d904b"
+      },
+      {
+        "path": "server/ai/neural/ReplayBuffer.ts",
+        "hash": "935e468e40e01c2558d45642ad8b5c6473559180586b1b7771059b485d1e9aeb"
+      },
+      {
+        "path": "server/ai/neural/StateVectorizer.ts",
+        "hash": "8f16ce1584560a6bf44ad9897839c1a0e832e5c4a65319e140f87d96c2a8ee4b"
+      },
+      {
+        "path": "server/ai/planning/AdvancedSearch.ts",
+        "hash": "5aa988ee1773bda89d8014b90b71d6f6aa8c64700de17bbd8813d468f6162e5f"
+      },
+      {
+        "path": "server/ai/planning/CardTracker.ts",
+        "hash": "0e4fb031eadf9b4e97f4bf87fe8f196cedfff223e83e8bf11cd35e70764c9735"
+      },
+      {
+        "path": "server/ai/planning/DynamicSuitEvaluator.ts",
+        "hash": "c1b5271eca9f920a594314696d066a3b8b33178e15b55a3b8b51f99808f8fb20"
+      },
+      {
+        "path": "server/ai/planning/ExactEndgame.ts",
+        "hash": "14e911c63bbec0e7511be897fd287b7996df0d064292ec00cd57eeccc14d87ff"
+      },
+      {
+        "path": "server/ai/planning/LegacyMonteCarloPlanner.ts",
+        "hash": "170c09148e004fe134ff00bf45b1162fc0b5206b999fc0d55c33fe8107f4431c"
+      },
+      {
+        "path": "server/ai/planning/MonteCarloPlanner.ts",
+        "hash": "e8bfe9a51a986bd1e994e8c5e060bf97531ac8727b8a4153b9be1b93e80a4c38"
+      },
+      {
+        "path": "server/ai/planning/OpponentBeliefs.ts",
+        "hash": "962f5a59c9ff52387d6c74ff3ef0c6382cf060a03ceac4cc60297a7fc1b98e06"
+      },
+      {
+        "path": "server/ai/planning/PartnershipStrategy.ts",
+        "hash": "3cd30651d33899fd2f0a4cb8f20e860530d9d5826b18ee4d0bd19ffd07d7f269"
+      },
+      {
+        "path": "server/ai/planning/WorldSampler.ts",
+        "hash": "882a6871e1bb6436e54de296b5e9b0a827d6372dbd7bdfc3edc79fe2a333ad5f"
+      },
+      {
+        "path": "server/ai/v2/beliefs/BeliefState.ts",
+        "hash": "4e06616b36f0b8afc11a8c12e5301c3e2374546a689a527671df6cb3aa4d918b"
+      },
+      {
+        "path": "server/ai/v2/beliefs/OpponentLikelihood.ts",
+        "hash": "9b5a5d92561ca44a3c9ec23edaa0c07eefc89f7aa0bfda76eabe149e1b403207"
+      },
+      {
+        "path": "server/ai/v2/beliefs/ParticleSampler.ts",
+        "hash": "282595604a25d279dc28c94ae2b5fa403f51efa2c6b03d8d68d8e84e91c8a7b9"
+      },
+      {
+        "path": "server/ai/v2/search/ISMCTS.ts",
+        "hash": "ae99de8d248671da4878c7a0af19c61a6d98d16a606f6bbf1f6de1768e78db41"
+      },
+      {
+        "path": "server/ai/v2/simulation/adapters.ts",
+        "hash": "64caff27cade0f30c02d29c5c86f41ed5dfb75ce3aebabcc61c93ca0eaf83945"
+      },
+      {
+        "path": "server/ai/v2/simulation/CompactState.ts",
+        "hash": "8b09ea438f4d03f516a7e63424b4584d14c376852ec4b01124a53e16e0f1ed14"
+      },
+      {
+        "path": "server/ai/v2/simulation/FastSimulator.ts",
+        "hash": "b470807cdc038aa470a0d1066a707f76d8f06a2aa311f3181d936822074f25c9"
+      },
+      {
+        "path": "server/ai/v2/simulation/observation.ts",
+        "hash": "b399f03f1155909be66754295fc7f5ac21032bbe7aaab27b1b68a87e6bff8b05"
+      },
+      {
+        "path": "server/ai/v2/strategy/controlRollout.ts",
+        "hash": "697831b462e87d2d3d6aaadcb7e11b8a29658e27d9690f77d1ae58c2b5ee3e05"
+      },
+      {
+        "path": "server/ai/v2/strategy/DecisionController.ts",
+        "hash": "3741c07fc7c9c71d644a9101236e94e60a6215bbdebf3cb579315d40812101ab"
+      },
+      {
+        "path": "server/ai/v2/strategy/rollout.ts",
+        "hash": "acc8ae17c3eb6d5b80487951d74429c67db9a22a26b58b9dd177b71684147420"
+      },
+      {
+        "path": "server/ai/v3/data/Corpus.ts",
+        "hash": "e3b7920b269044359161fe0235459c61beffebdef3d5ace7b984df6c6417ee96"
+      },
+      {
+        "path": "server/ai/v3/data/Integrity.ts",
+        "hash": "9e7376794e58d3934d7572eb288083aeb3d527ba5becfc5bc49c9fbcf8cfb904"
+      },
+      {
+        "path": "server/ai/v3/data/Observation.ts",
+        "hash": "21d00759f2f029568fdd3b02470830fd71338750a41ff763cb8f53b2584b0e87"
+      },
+      {
+        "path": "server/ai/v3/data/ObservationContext.ts",
+        "hash": "f01bcd0e9845a5102879f15b21fe422b59e6616a06899addc414438024fabfb5"
+      },
+      {
+        "path": "server/engine/BaseRungEngine.ts",
+        "hash": "574a892da5b872323cab9fcc8c831ea16b25e216ccf98d3164c2fcca0e5813f0"
+      },
+      {
+        "path": "server/engine/BundRungEngine.ts",
+        "hash": "6ea131c254c8d5f8e386333167292936988819c7905e733ae6e240d31e830aa6"
+      },
+      {
+        "path": "server/engine/Deck.ts",
+        "hash": "b4a1a08be27072b53d79b889b82d0c3b4eadfadde21ea0f0363e6330e4a5dddd"
+      },
+      {
+        "path": "server/engine/ScoringEngine.ts",
+        "hash": "5c5072dfe942d82f9a36c23852e76e4378c47987529f51347004747fdc55a902"
+      },
+      {
+        "path": "server/engine/SimulationWorld.ts",
+        "hash": "73417613009af8efa3834c467abe517becc7496609cbf8bbca3e9bbae501a75b"
+      },
+      {
+        "path": "server/engine/Snapshot.ts",
+        "hash": "f94a89833a2b14827044887899c1934b62c889b502279d48d2875cfe5185182e"
+      },
+      {
+        "path": "server/engine/TossEngine.ts",
+        "hash": "e47b90b556897d784f897242df4a0ed97ac1f0e20b262d39d6dbf6da82acb679"
+      },
+      {
+        "path": "shared/types.ts",
+        "hash": "40795d961dcdfc810575725fb7ae16f361b721796f8ac0d128b1296b732d6e23"
+      },
+      {
+        "path": "shared/visibility.ts",
+        "hash": "391c8d46982ec516aa9aececea36c43844984660d6771930d417c9f403de0e9e"
+      }
+    ]
+  },
+  "studySourceHash": "48b9fc4b8cc008dad03688c25a37e7d32ee26de1f47686f26aa6074341c209be",
+  "milliseconds": 30062.5615,
+  "definitions": {
+    "stability": "mean within-case pairwise selected-action agreement across independent RNG repeats; not teacher correctness",
+    "entropy": "-sum(p*ln(p))/ln(legalCount), p=actual root visit fraction; unsearched cases excluded",
+    "ties": "two or more legal root actions share largest positive visit count; actual selection breaks ties by estimated mean Q",
+    "q": "genuine sampled root mean utility/1208, not calibrated counterfactual outcomes",
+    "scope": "Exploratory fresh-seed diagnostic only; no training, checkpoint selection, promotion, or prior holdout scoring. Timed live-v2 results are hardware/runtime dependent."
+  },
+  "studies": [
+    {
+      "name": "fixed32-ucb-default",
+      "options": {
+        "iterations": 32,
+        "particles": 8,
+        "adaptive": false,
+        "exact": false,
+        "rollout": "control",
+        "timeMs": "Infinity",
+        "exploration": 1.4142135623730951
+      },
+      "summary": {
+        "cases": 18,
+        "trials": 72,
+        "meanIndependentRngPairAgreement": 0.7037037037037037,
+        "meanMajorityFraction": 0.8194444444444444,
+        "searched": 72,
+        "meanActualRootVisits": 32,
+        "meanNormalizedVisitEntropy": 0.9965545596337471,
+        "tiedMaxVisitFraction": 0.9166666666666666,
+        "meanEstimatedTopQGap": 0.02617602228529381,
+        "meanEstimatedQRange": 0.06372622770594627,
+        "meanDecisionMs": 18.61601111111113,
+        "fallbacks": 0,
+        "invalidWorlds": 0,
+        "deadlineStops": 0,
+        "exactSolved": 0
+      }
+    },
+    {
+      "name": "fixed32-ucb-0.1",
+      "options": {
+        "iterations": 32,
+        "particles": 8,
+        "adaptive": false,
+        "exact": false,
+        "rollout": "control",
+        "timeMs": "Infinity",
+        "exploration": 0.1
+      },
+      "summary": {
+        "cases": 18,
+        "trials": 72,
+        "meanIndependentRngPairAgreement": 0.7037037037037037,
+        "meanMajorityFraction": 0.8194444444444444,
+        "searched": 72,
+        "meanActualRootVisits": 32,
+        "meanNormalizedVisitEntropy": 0.9733960404410299,
+        "tiedMaxVisitFraction": 0.875,
+        "meanEstimatedTopQGap": 0.018094485868354514,
+        "meanEstimatedQRange": 0.04829914765759138,
+        "meanDecisionMs": 13.000369444444427,
+        "fallbacks": 0,
+        "invalidWorlds": 0,
+        "deadlineStops": 0,
+        "exactSolved": 0
+      }
+    },
+    {
+      "name": "fixed128-ucb-default",
+      "options": {
+        "iterations": 128,
+        "particles": 16,
+        "adaptive": false,
+        "exact": false,
+        "rollout": "control",
+        "timeMs": "Infinity",
+        "exploration": 1.4142135623730951
+      },
+      "summary": {
+        "cases": 18,
+        "trials": 72,
+        "meanIndependentRngPairAgreement": 0.6481481481481481,
+        "meanMajorityFraction": 0.7638888888888888,
+        "searched": 72,
+        "meanActualRootVisits": 128,
+        "meanNormalizedVisitEntropy": 0.9988728140232165,
+        "tiedMaxVisitFraction": 0.9166666666666666,
+        "meanEstimatedTopQGap": 0.007533319982058109,
+        "meanEstimatedQRange": 0.03430867309269792,
+        "meanDecisionMs": 39.364252777777764,
+        "fallbacks": 0,
+        "invalidWorlds": 0,
+        "deadlineStops": 0,
+        "exactSolved": 0
+      }
+    },
+    {
+      "name": "fixed128-ucb-0.1",
+      "options": {
+        "iterations": 128,
+        "particles": 16,
+        "adaptive": false,
+        "exact": false,
+        "rollout": "control",
+        "timeMs": "Infinity",
+        "exploration": 0.1
+      },
+      "summary": {
+        "cases": 18,
+        "trials": 72,
+        "meanIndependentRngPairAgreement": 0.6203703703703703,
+        "meanMajorityFraction": 0.7638888888888888,
+        "searched": 72,
+        "meanActualRootVisits": 128,
+        "meanNormalizedVisitEntropy": 0.9574956958406771,
+        "tiedMaxVisitFraction": 0.75,
+        "meanEstimatedTopQGap": 0.007943897920731012,
+        "meanEstimatedQRange": 0.028218921489539736,
+        "meanDecisionMs": 50.92472638888897,
+        "fallbacks": 0,
+        "invalidWorlds": 0,
+        "deadlineStops": 0,
+        "exactSolved": 0
+      }
+    },
+    {
+      "name": "selective32",
+      "options": "historical selective32 adaptive control configuration",
+      "summary": {
+        "cases": 18,
+        "trials": 72,
+        "meanIndependentRngPairAgreement": 0.6851851851851852,
+        "meanMajorityFraction": 0.7916666666666666,
+        "searched": 72,
+        "meanActualRootVisits": 21.61111111111111,
+        "meanNormalizedVisitEntropy": 0.9488981894891158,
+        "tiedMaxVisitFraction": 0.5277777777777778,
+        "meanEstimatedTopQGap": 0.02677388836329234,
+        "meanEstimatedQRange": 0.06424936052419497,
+        "meanDecisionMs": 12.544038888888862,
+        "fallbacks": 0,
+        "invalidWorlds": 0,
+        "deadlineStops": 0,
+        "exactSolved": 0
+      }
+    },
+    {
+      "name": "live-v2",
+      "options": {
+        "iterations": 64,
+        "particles": 16,
+        "timeMs": 25,
+        "adaptive": true,
+        "exact": true,
+        "rollout": "legacy",
+        "exploration": 1.4142135623730951
+      },
+      "summary": {
+        "cases": 18,
+        "trials": 72,
+        "meanIndependentRngPairAgreement": 0.5555555555555556,
+        "meanMajorityFraction": 0.7222222222222222,
+        "searched": 72,
+        "meanActualRootVisits": 42.93055555555556,
+        "meanNormalizedVisitEntropy": 0.9942447003218324,
+        "tiedMaxVisitFraction": 0.5555555555555556,
+        "meanEstimatedTopQGap": 0.011939487534479246,
+        "meanEstimatedQRange": 0.11746015263709797,
+        "meanDecisionMs": 11.387768055555549,
+        "fallbacks": 0,
+        "invalidWorlds": 0,
+        "deadlineStops": 9,
+        "exactSolved": 0
+      }
+    }
+  ],
+  "league": [
+    {
+      "name": "fixed32-ucb-default",
+      "seed": 24112000,
+      "pairs": 6,
+      "milliseconds": 2148.768,
+      "summary": {
+        "games": 12,
+        "pairs": 6,
+        "wins": 4,
+        "losses": 8,
+        "ties": 0,
+        "winRate": 0.3333333333333333,
+        "paired95CI": [
+          0.16666666666666666,
+          0.5
+        ],
+        "invalid": 0,
+        "meanScore": -9.75,
+        "meanTrickDifferential": -3.25,
+        "latency": {
+          "decisions": 196,
+          "meanMs": 10.66598826530614,
+          "p95Ms": 28.97309999999925
+        },
+        "diagnostics": {
+          "v2Fallbacks": 0,
+          "v2InvalidWorlds": 0,
+          "v2DeadlineStops": 0,
+          "policyFallbacks": 0
+        },
+        "partnership": {
+          "opportunities": 30,
+          "overtakes": 13,
+          "conserves": 17,
+          "overtakeTrickWins": 9,
+          "conserveTrickWins": 13,
+          "overtakeGameWins": 5,
+          "conserveGameWins": 9
+        },
+        "trump": {
+          "known": 173,
+          "used": 36,
+          "highUsed": 14
+        }
+      },
+      "byMode": {
+        "CLOSE_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 1,
+          "losses": 3,
+          "ties": 0,
+          "winRate": 0.25,
+          "paired95CI": [
+            0,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": -9.75,
+          "meanTrickDifferential": -5.5,
+          "latency": {
+            "decisions": 76,
+            "meanMs": 11.40869210526319,
+            "p95Ms": 35.1857
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 8,
+            "overtakes": 4,
+            "conserves": 4,
+            "overtakeTrickWins": 3,
+            "conserveTrickWins": 3,
+            "overtakeGameWins": 2,
+            "conserveGameWins": 2
+          },
+          "trump": {
+            "known": 53,
+            "used": 6,
+            "highUsed": 2
+          }
+        },
+        "OPEN_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 1,
+          "losses": 3,
+          "ties": 0,
+          "winRate": 0.25,
+          "paired95CI": [
+            0,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": -19.5,
+          "meanTrickDifferential": -1.5,
+          "latency": {
+            "decisions": 54,
+            "meanMs": 8.79676666666671,
+            "p95Ms": 17.95550000000003
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 11,
+            "overtakes": 5,
+            "conserves": 6,
+            "overtakeTrickWins": 3,
+            "conserveTrickWins": 5,
+            "overtakeGameWins": 0,
+            "conserveGameWins": 4
+          },
+          "trump": {
+            "known": 54,
+            "used": 14,
+            "highUsed": 6
+          }
+        },
+        "BWINJI": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": -2.75,
+          "latency": {
+            "decisions": 66,
+            "meanMs": 11.340116666666649,
+            "p95Ms": 37.075299999998606
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 11,
+            "overtakes": 4,
+            "conserves": 7,
+            "overtakeTrickWins": 3,
+            "conserveTrickWins": 5,
+            "overtakeGameWins": 3,
+            "conserveGameWins": 3
+          },
+          "trump": {
+            "known": 66,
+            "used": 16,
+            "highUsed": 6
+          }
+        }
+      },
+      "note": "Paired initial deals and both team assignments; CI bootstraps complete seed pairs. Outcomes after overtake/conserve are observational, not causal. Games are complete deals, not matches. Forced reveal/accept handling is shared.",
+      "uncertainty": {
+        "independentPairs": 6,
+        "candidateSweeps": 0,
+        "baselineSweeps": 2,
+        "splitPairs": 4,
+        "conservativeBoundedMean95": [
+          0,
+          0.8877759554108224
+        ],
+        "note": "Hoeffding bound for independent seed-pair scores in[0,1]. Small homogeneous samples can have a degenerate empirical bootstrap interval; that is not proof of equivalence."
+      }
+    },
+    {
+      "name": "fixed32-ucb-0.1",
+      "seed": 24112000,
+      "pairs": 6,
+      "milliseconds": 1709.4395000000004,
+      "summary": {
+        "games": 12,
+        "pairs": 6,
+        "wins": 5,
+        "losses": 7,
+        "ties": 0,
+        "winRate": 0.4166666666666667,
+        "paired95CI": [
+          0.25,
+          0.5
+        ],
+        "invalid": 0,
+        "meanScore": -6.5,
+        "meanTrickDifferential": -3.1666666666666665,
+        "latency": {
+          "decisions": 206,
+          "meanMs": 8.086197572815534,
+          "p95Ms": 18.866899999999077
+        },
+        "diagnostics": {
+          "v2Fallbacks": 0,
+          "v2InvalidWorlds": 0,
+          "v2DeadlineStops": 0,
+          "policyFallbacks": 0
+        },
+        "partnership": {
+          "opportunities": 34,
+          "overtakes": 14,
+          "conserves": 20,
+          "overtakeTrickWins": 10,
+          "conserveTrickWins": 16,
+          "overtakeGameWins": 7,
+          "conserveGameWins": 14
+        },
+        "trump": {
+          "known": 183,
+          "used": 36,
+          "highUsed": 14
+        }
+      },
+      "byMode": {
+        "CLOSE_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": -5,
+          "latency": {
+            "decisions": 76,
+            "meanMs": 7.679106578947229,
+            "p95Ms": 21.722799999999552
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 8,
+            "overtakes": 4,
+            "conserves": 4,
+            "overtakeTrickWins": 3,
+            "conserveTrickWins": 4,
+            "overtakeGameWins": 3,
+            "conserveGameWins": 4
+          },
+          "trump": {
+            "known": 53,
+            "used": 6,
+            "highUsed": 2
+          }
+        },
+        "OPEN_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 1,
+          "losses": 3,
+          "ties": 0,
+          "winRate": 0.25,
+          "paired95CI": [
+            0,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": -19.5,
+          "meanTrickDifferential": -1.75,
+          "latency": {
+            "decisions": 64,
+            "meanMs": 7.985453124999964,
+            "p95Ms": 16.743499999998676
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 15,
+            "overtakes": 6,
+            "conserves": 9,
+            "overtakeTrickWins": 4,
+            "conserveTrickWins": 7,
+            "overtakeGameWins": 1,
+            "conserveGameWins": 7
+          },
+          "trump": {
+            "known": 64,
+            "used": 14,
+            "highUsed": 6
+          }
+        },
+        "BWINJI": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": -2.75,
+          "latency": {
+            "decisions": 66,
+            "meanMs": 8.6526606060608,
+            "p95Ms": 20.875099999999293
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 11,
+            "overtakes": 4,
+            "conserves": 7,
+            "overtakeTrickWins": 3,
+            "conserveTrickWins": 5,
+            "overtakeGameWins": 3,
+            "conserveGameWins": 3
+          },
+          "trump": {
+            "known": 66,
+            "used": 16,
+            "highUsed": 6
+          }
+        }
+      },
+      "note": "Paired initial deals and both team assignments; CI bootstraps complete seed pairs. Outcomes after overtake/conserve are observational, not causal. Games are complete deals, not matches. Forced reveal/accept handling is shared.",
+      "uncertainty": {
+        "independentPairs": 6,
+        "candidateSweeps": 0,
+        "baselineSweeps": 1,
+        "splitPairs": 5,
+        "conservativeBoundedMean95": [
+          0,
+          0.9711092887441557
+        ],
+        "note": "Hoeffding bound for independent seed-pair scores in[0,1]. Small homogeneous samples can have a degenerate empirical bootstrap interval; that is not proof of equivalence."
+      }
+    },
+    {
+      "name": "fixed128-ucb-default",
+      "seed": 24112000,
+      "pairs": 6,
+      "milliseconds": 6532.2103000000025,
+      "summary": {
+        "games": 12,
+        "pairs": 6,
+        "wins": 6,
+        "losses": 6,
+        "ties": 0,
+        "winRate": 0.5,
+        "paired95CI": [
+          0.5,
+          0.5
+        ],
+        "invalid": 0,
+        "meanScore": 0,
+        "meanTrickDifferential": -1.75,
+        "latency": {
+          "decisions": 168,
+          "meanMs": 38.648274404761935,
+          "p95Ms": 113.84800000000178
+        },
+        "diagnostics": {
+          "v2Fallbacks": 0,
+          "v2InvalidWorlds": 0,
+          "v2DeadlineStops": 0,
+          "policyFallbacks": 0
+        },
+        "partnership": {
+          "opportunities": 31,
+          "overtakes": 11,
+          "conserves": 20,
+          "overtakeTrickWins": 8,
+          "conserveTrickWins": 17,
+          "overtakeGameWins": 7,
+          "conserveGameWins": 15
+        },
+        "trump": {
+          "known": 139,
+          "used": 46,
+          "highUsed": 18
+        }
+      },
+      "byMode": {
+        "CLOSE_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": -3,
+          "latency": {
+            "decisions": 64,
+            "meanMs": 37.670225000000016,
+            "p95Ms": 113.84800000000178
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 11,
+            "overtakes": 4,
+            "conserves": 7,
+            "overtakeTrickWins": 4,
+            "conserveTrickWins": 6,
+            "overtakeGameWins": 4,
+            "conserveGameWins": 7
+          },
+          "trump": {
+            "known": 35,
+            "used": 11,
+            "highUsed": 4
+          }
+        },
+        "OPEN_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": 0.75,
+          "latency": {
+            "decisions": 24,
+            "meanMs": 38.33426249999987,
+            "p95Ms": 76.22929999999906
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 7,
+            "overtakes": 3,
+            "conserves": 4,
+            "overtakeTrickWins": 2,
+            "conserveTrickWins": 4,
+            "overtakeGameWins": 1,
+            "conserveGameWins": 4
+          },
+          "trump": {
+            "known": 24,
+            "used": 12,
+            "highUsed": 6
+          }
+        },
+        "BWINJI": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": -3,
+          "latency": {
+            "decisions": 80,
+            "meanMs": 39.524917500000086,
+            "p95Ms": 116.85959999999977
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 13,
+            "overtakes": 4,
+            "conserves": 9,
+            "overtakeTrickWins": 2,
+            "conserveTrickWins": 7,
+            "overtakeGameWins": 2,
+            "conserveGameWins": 4
+          },
+          "trump": {
+            "known": 80,
+            "used": 23,
+            "highUsed": 8
+          }
+        }
+      },
+      "note": "Paired initial deals and both team assignments; CI bootstraps complete seed pairs. Outcomes after overtake/conserve are observational, not causal. Games are complete deals, not matches. Forced reveal/accept handling is shared.",
+      "uncertainty": {
+        "independentPairs": 6,
+        "candidateSweeps": 0,
+        "baselineSweeps": 0,
+        "splitPairs": 6,
+        "conservativeBoundedMean95": [
+          0,
+          1
+        ],
+        "note": "Hoeffding bound for independent seed-pair scores in[0,1]. Small homogeneous samples can have a degenerate empirical bootstrap interval; that is not proof of equivalence."
+      }
+    },
+    {
+      "name": "fixed128-ucb-0.1",
+      "seed": 24112000,
+      "pairs": 6,
+      "milliseconds": 5519.0753,
+      "summary": {
+        "games": 12,
+        "pairs": 6,
+        "wins": 5,
+        "losses": 7,
+        "ties": 0,
+        "winRate": 0.4166666666666667,
+        "paired95CI": [
+          0.25,
+          0.5
+        ],
+        "invalid": 0,
+        "meanScore": -3.25,
+        "meanTrickDifferential": -2.5,
+        "latency": {
+          "decisions": 210,
+          "meanMs": 26.103069047618884,
+          "p95Ms": 61.73660000000018
+        },
+        "diagnostics": {
+          "v2Fallbacks": 0,
+          "v2InvalidWorlds": 0,
+          "v2DeadlineStops": 0,
+          "policyFallbacks": 0
+        },
+        "partnership": {
+          "opportunities": 32,
+          "overtakes": 9,
+          "conserves": 23,
+          "overtakeTrickWins": 7,
+          "conserveTrickWins": 16,
+          "overtakeGameWins": 7,
+          "conserveGameWins": 15
+        },
+        "trump": {
+          "known": 184,
+          "used": 53,
+          "highUsed": 19
+        }
+      },
+      "byMode": {
+        "CLOSE_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 1,
+          "losses": 3,
+          "ties": 0,
+          "winRate": 0.25,
+          "paired95CI": [
+            0,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": -9.75,
+          "meanTrickDifferential": -4,
+          "latency": {
+            "decisions": 80,
+            "meanMs": 27.76015374999988,
+            "p95Ms": 66.08299999999872
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 11,
+            "overtakes": 4,
+            "conserves": 7,
+            "overtakeTrickWins": 4,
+            "conserveTrickWins": 5,
+            "overtakeGameWins": 4,
+            "conserveGameWins": 5
+          },
+          "trump": {
+            "known": 54,
+            "used": 13,
+            "highUsed": 5
+          }
+        },
+        "OPEN_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": -0.5,
+          "latency": {
+            "decisions": 42,
+            "meanMs": 23.283028571428684,
+            "p95Ms": 52.37460000000283
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 6,
+            "overtakes": 2,
+            "conserves": 4,
+            "overtakeTrickWins": 2,
+            "conserveTrickWins": 3,
+            "overtakeGameWins": 0,
+            "conserveGameWins": 4
+          },
+          "trump": {
+            "known": 42,
+            "used": 15,
+            "highUsed": 6
+          }
+        },
+        "BWINJI": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": -3,
+          "latency": {
+            "decisions": 88,
+            "meanMs": 25.942556818181483,
+            "p95Ms": 60.412100000001374
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 15,
+            "overtakes": 3,
+            "conserves": 12,
+            "overtakeTrickWins": 1,
+            "conserveTrickWins": 8,
+            "overtakeGameWins": 3,
+            "conserveGameWins": 6
+          },
+          "trump": {
+            "known": 88,
+            "used": 25,
+            "highUsed": 8
+          }
+        }
+      },
+      "note": "Paired initial deals and both team assignments; CI bootstraps complete seed pairs. Outcomes after overtake/conserve are observational, not causal. Games are complete deals, not matches. Forced reveal/accept handling is shared.",
+      "uncertainty": {
+        "independentPairs": 6,
+        "candidateSweeps": 0,
+        "baselineSweeps": 1,
+        "splitPairs": 5,
+        "conservativeBoundedMean95": [
+          0,
+          0.9711092887441557
+        ],
+        "note": "Hoeffding bound for independent seed-pair scores in[0,1]. Small homogeneous samples can have a degenerate empirical bootstrap interval; that is not proof of equivalence."
+      }
+    },
+    {
+      "name": "selective32",
+      "seed": 24112000,
+      "pairs": 6,
+      "milliseconds": 1928.0876000000026,
+      "summary": {
+        "games": 12,
+        "pairs": 6,
+        "wins": 6,
+        "losses": 6,
+        "ties": 0,
+        "winRate": 0.5,
+        "paired95CI": [
+          0.25,
+          0.75
+        ],
+        "invalid": 0,
+        "meanScore": 9.75,
+        "meanTrickDifferential": -2.5,
+        "latency": {
+          "decisions": 198,
+          "meanMs": 9.415952020202013,
+          "p95Ms": 33.23229999999967
+        },
+        "diagnostics": {
+          "v2Fallbacks": 0,
+          "v2InvalidWorlds": 0,
+          "v2DeadlineStops": 0,
+          "policyFallbacks": 0
+        },
+        "partnership": {
+          "opportunities": 30,
+          "overtakes": 9,
+          "conserves": 21,
+          "overtakeTrickWins": 4,
+          "conserveTrickWins": 20,
+          "overtakeGameWins": 6,
+          "conserveGameWins": 18
+        },
+        "trump": {
+          "known": 175,
+          "used": 41,
+          "highUsed": 16
+        }
+      },
+      "byMode": {
+        "CLOSE_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 1,
+          "losses": 3,
+          "ties": 0,
+          "winRate": 0.25,
+          "paired95CI": [
+            0,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": -9.75,
+          "meanTrickDifferential": -4.25,
+          "latency": {
+            "decisions": 66,
+            "meanMs": 12.075733333333229,
+            "p95Ms": 38.543100000002596
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 7,
+            "overtakes": 2,
+            "conserves": 5,
+            "overtakeTrickWins": 1,
+            "conserveTrickWins": 4,
+            "overtakeGameWins": 1,
+            "conserveGameWins": 4
+          },
+          "trump": {
+            "known": 43,
+            "used": 3,
+            "highUsed": 1
+          }
+        },
+        "OPEN_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": -0.25,
+          "latency": {
+            "decisions": 40,
+            "meanMs": 9.473727500000496,
+            "p95Ms": 26.40689999999813
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 9,
+            "overtakes": 3,
+            "conserves": 6,
+            "overtakeTrickWins": 2,
+            "conserveTrickWins": 6,
+            "overtakeGameWins": 1,
+            "conserveGameWins": 6
+          },
+          "trump": {
+            "known": 40,
+            "used": 15,
+            "highUsed": 7
+          }
+        },
+        "BWINJI": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 3,
+          "losses": 1,
+          "ties": 0,
+          "winRate": 0.75,
+          "paired95CI": [
+            0.5,
+            1
+          ],
+          "invalid": 0,
+          "meanScore": 39,
+          "meanTrickDifferential": -3,
+          "latency": {
+            "decisions": 92,
+            "meanMs": 7.482728260869408,
+            "p95Ms": 23.248599999998987
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 14,
+            "overtakes": 4,
+            "conserves": 10,
+            "overtakeTrickWins": 1,
+            "conserveTrickWins": 10,
+            "overtakeGameWins": 4,
+            "conserveGameWins": 8
+          },
+          "trump": {
+            "known": 92,
+            "used": 23,
+            "highUsed": 8
+          }
+        }
+      },
+      "note": "Paired initial deals and both team assignments; CI bootstraps complete seed pairs. Outcomes after overtake/conserve are observational, not causal. Games are complete deals, not matches. Forced reveal/accept handling is shared.",
+      "uncertainty": {
+        "independentPairs": 6,
+        "candidateSweeps": 1,
+        "baselineSweeps": 1,
+        "splitPairs": 4,
+        "conservativeBoundedMean95": [
+          0,
+          1
+        ],
+        "note": "Hoeffding bound for independent seed-pair scores in[0,1]. Small homogeneous samples can have a degenerate empirical bootstrap interval; that is not proof of equivalence."
+      }
+    },
+    {
+      "name": "live-v2",
+      "seed": 24112000,
+      "pairs": 6,
+      "milliseconds": 1112.477700000003,
+      "summary": {
+        "games": 12,
+        "pairs": 6,
+        "wins": 6,
+        "losses": 6,
+        "ties": 0,
+        "winRate": 0.5,
+        "paired95CI": [
+          0.5,
+          0.5
+        ],
+        "invalid": 0,
+        "meanScore": 0,
+        "meanTrickDifferential": -1.4166666666666667,
+        "latency": {
+          "decisions": 124,
+          "meanMs": 8.723233064516094,
+          "p95Ms": 21.58929999999964
+        },
+        "diagnostics": {
+          "v2Fallbacks": 0,
+          "v2InvalidWorlds": 0,
+          "v2DeadlineStops": 4,
+          "policyFallbacks": 0
+        },
+        "partnership": {
+          "opportunities": 18,
+          "overtakes": 4,
+          "conserves": 14,
+          "overtakeTrickWins": 3,
+          "conserveTrickWins": 13,
+          "overtakeGameWins": 0,
+          "conserveGameWins": 12
+        },
+        "trump": {
+          "known": 104,
+          "used": 21,
+          "highUsed": 8
+        }
+      },
+      "byMode": {
+        "CLOSE_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": -2.5,
+          "latency": {
+            "decisions": 44,
+            "meanMs": 7.9951840909091265,
+            "p95Ms": 17.884799999999814
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 6,
+            "overtakes": 1,
+            "conserves": 5,
+            "overtakeTrickWins": 0,
+            "conserveTrickWins": 5,
+            "overtakeGameWins": 0,
+            "conserveGameWins": 5
+          },
+          "trump": {
+            "known": 24,
+            "used": 3,
+            "highUsed": 2
+          }
+        },
+        "OPEN_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": 0.75,
+          "latency": {
+            "decisions": 36,
+            "meanMs": 8.72411666666671,
+            "p95Ms": 25.084399999999732
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 2,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 9,
+            "overtakes": 2,
+            "conserves": 7,
+            "overtakeTrickWins": 2,
+            "conserveTrickWins": 6,
+            "overtakeGameWins": 0,
+            "conserveGameWins": 5
+          },
+          "trump": {
+            "known": 36,
+            "used": 15,
+            "highUsed": 6
+          }
+        },
+        "BWINJI": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": -2.5,
+          "latency": {
+            "decisions": 44,
+            "meanMs": 9.450559090908923,
+            "p95Ms": 22.962400000000343
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 2,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 3,
+            "overtakes": 1,
+            "conserves": 2,
+            "overtakeTrickWins": 1,
+            "conserveTrickWins": 2,
+            "overtakeGameWins": 0,
+            "conserveGameWins": 2
+          },
+          "trump": {
+            "known": 44,
+            "used": 3,
+            "highUsed": 0
+          }
+        }
+      },
+      "note": "Paired initial deals and both team assignments; CI bootstraps complete seed pairs. Outcomes after overtake/conserve are observational, not causal. Games are complete deals, not matches. Forced reveal/accept handling is shared.",
+      "uncertainty": {
+        "independentPairs": 6,
+        "candidateSweeps": 0,
+        "baselineSweeps": 0,
+        "splitPairs": 6,
+        "conservativeBoundedMean95": [
+          0,
+          1
+        ],
+        "note": "Hoeffding bound for independent seed-pair scores in[0,1]. Small homogeneous samples can have a degenerate empirical bootstrap interval; that is not proof of equivalence."
+      }
+    },
+    {
+      "name": "corrected-search",
+      "seed": 24112000,
+      "pairs": 6,
+      "milliseconds": 357.1912999999986,
+      "summary": {
+        "games": 12,
+        "pairs": 6,
+        "wins": 7,
+        "losses": 5,
+        "ties": 0,
+        "winRate": 0.5833333333333334,
+        "paired95CI": [
+          0.5,
+          0.75
+        ],
+        "invalid": 0,
+        "meanScore": 13,
+        "meanTrickDifferential": 0.08333333333333333,
+        "latency": {
+          "decisions": 172,
+          "meanMs": 1.9476023255813977,
+          "p95Ms": 16.612499999999272
+        },
+        "diagnostics": {
+          "v2Fallbacks": 0,
+          "v2InvalidWorlds": 0,
+          "v2DeadlineStops": 0,
+          "policyFallbacks": 0
+        },
+        "partnership": {
+          "opportunities": 32,
+          "overtakes": 3,
+          "conserves": 29,
+          "overtakeTrickWins": 3,
+          "conserveTrickWins": 27,
+          "overtakeGameWins": 2,
+          "conserveGameWins": 22
+        },
+        "trump": {
+          "known": 135,
+          "used": 31,
+          "highUsed": 6
+        }
+      },
+      "byMode": {
+        "CLOSE_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": 1,
+          "latency": {
+            "decisions": 92,
+            "meanMs": 2.7269543478261133,
+            "p95Ms": 17.844099999998434
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 20,
+            "overtakes": 2,
+            "conserves": 18,
+            "overtakeTrickWins": 2,
+            "conserveTrickWins": 17,
+            "overtakeGameWins": 2,
+            "conserveGameWins": 14
+          },
+          "trump": {
+            "known": 55,
+            "used": 12,
+            "highUsed": 3
+          }
+        },
+        "OPEN_TRUMP": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 2,
+          "losses": 2,
+          "ties": 0,
+          "winRate": 0.5,
+          "paired95CI": [
+            0.5,
+            0.5
+          ],
+          "invalid": 0,
+          "meanScore": 0,
+          "meanTrickDifferential": 0,
+          "latency": {
+            "decisions": 22,
+            "meanMs": 1.160527272727367,
+            "p95Ms": 0.056000000000494765
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 5,
+            "overtakes": 1,
+            "conserves": 4,
+            "overtakeTrickWins": 1,
+            "conserveTrickWins": 4,
+            "overtakeGameWins": 0,
+            "conserveGameWins": 3
+          },
+          "trump": {
+            "known": 22,
+            "used": 10,
+            "highUsed": 1
+          }
+        },
+        "BWINJI": {
+          "games": 4,
+          "pairs": 2,
+          "wins": 3,
+          "losses": 1,
+          "ties": 0,
+          "winRate": 0.75,
+          "paired95CI": [
+            0.5,
+            1
+          ],
+          "invalid": 0,
+          "meanScore": 39,
+          "meanTrickDifferential": -0.75,
+          "latency": {
+            "decisions": 58,
+            "meanMs": 1.0099344827585497,
+            "p95Ms": 6.310200000003533
+          },
+          "diagnostics": {
+            "v2Fallbacks": 0,
+            "v2InvalidWorlds": 0,
+            "v2DeadlineStops": 0,
+            "policyFallbacks": 0
+          },
+          "partnership": {
+            "opportunities": 7,
+            "overtakes": 0,
+            "conserves": 7,
+            "overtakeTrickWins": 0,
+            "conserveTrickWins": 6,
+            "overtakeGameWins": 0,
+            "conserveGameWins": 5
+          },
+          "trump": {
+            "known": 58,
+            "used": 9,
+            "highUsed": 2
+          }
+        }
+      },
+      "note": "Paired initial deals and both team assignments; CI bootstraps complete seed pairs. Outcomes after overtake/conserve are observational, not causal. Games are complete deals, not matches. Forced reveal/accept handling is shared.",
+      "uncertainty": {
+        "independentPairs": 6,
+        "candidateSweeps": 1,
+        "baselineSweeps": 0,
+        "splitPairs": 5,
+        "conservativeBoundedMean95": [
+          0.028890711255844304,
+          1
+        ],
+        "note": "Hoeffding bound for independent seed-pair scores in[0,1]. Small homogeneous samples can have a degenerate empirical bootstrap interval; that is not proof of equivalence."
+      }
+    }
+  ]
+}
