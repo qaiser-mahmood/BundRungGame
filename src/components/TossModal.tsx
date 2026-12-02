@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card, Player } from '../../shared/types';
 import { PlayingCard } from './PlayingCard';
@@ -38,6 +39,9 @@ export const TossModal: React.FC<TossModalProps> = ({
   onDistributeCards,
   statusMessage,
 }) => {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialogRef, true);
+
   const isMyTurnToDraw =
     !isTossComplete &&
     tiedPlayerIds.includes(myPlayerId) &&
@@ -52,7 +56,7 @@ export const TossModal: React.FC<TossModalProps> = ({
     .join(' & ');
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-black/35 pointer-events-auto overflow-y-auto">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Dealer toss" tabIndex={-1} className="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-black/35 pointer-events-auto overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -242,8 +246,11 @@ export const TossModal: React.FC<TossModalProps> = ({
             {/* Scrollable / Responsive Card Spread */}
             <div className="flex flex-wrap justify-center gap-1 sm:gap-1.5 max-h-24 sm:max-h-28 overflow-y-auto p-1 bg-slate-950/40 rounded-lg border border-slate-800">
               {Array.from({ length: Math.min(52, tossCardsRemaining) }).map((_, idx) => (
-                <motion.div
+                <motion.button
                   key={idx}
+                  type="button"
+                  disabled={!isMyTurnToDraw}
+                  aria-label={`Draw toss card ${idx + 1}`}
                   whileHover={isMyTurnToDraw ? { scale: 1.15, y: -4 } : {}}
                   whileTap={isMyTurnToDraw ? { scale: 0.95 } : {}}
                   onClick={() => {
@@ -254,7 +261,7 @@ export const TossModal: React.FC<TossModalProps> = ({
                   className={isMyTurnToDraw ? 'cursor-pointer' : 'cursor-not-allowed opacity-75'}
                 >
                   <PlayingCard faceDown size="toss" />
-                </motion.div>
+                </motion.button>
               ))}
             </div>
           </div>
