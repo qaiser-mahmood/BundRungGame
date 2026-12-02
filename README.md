@@ -4,7 +4,7 @@ A four-seat partnership card game with an authoritative TypeScript engine, React
 
 ## Run locally
 
-Use Node.js 22 or newer (`.nvmrc` pins the CI version). Install the locked dependencies and start both development processes:
+Use Node.js 22.20+ on the 22.x line, or Node.js 24.12+ (`.nvmrc` selects the current 22.x CI runtime). Install the locked dependencies and start both development processes:
 
 ```sh
 npm ci

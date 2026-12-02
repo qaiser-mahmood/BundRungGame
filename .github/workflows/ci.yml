@@ -27,6 +27,7 @@ jobs:
           cache: pip
           cache-dependency-path: scripts/requirements-v3.txt
       - run: npm ci
+      - run: npm audit --audit-level=moderate
       - run: python -m pip install -r scripts/requirements-v3.txt
       - run: npm run check
       - run: npm run test:python
